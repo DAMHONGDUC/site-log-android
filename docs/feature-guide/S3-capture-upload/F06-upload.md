@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — begin and complete](#1-contract--begin-and-complete)
-4. [2. Domain — uploadkit API and job types](#2-domain--uploadkit-api-and-job-types)
-5. [3. Fake data — upload store in memory](#3-fake-data--upload-store-in-memory)
-6. [4. View models — wire the Sync tab](#4-view-models--wire-the-sync-tab)
-7. [5. Local — upload store on Room](#5-local--upload-store-on-room)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — WorkManager single PUT](#7-sync--workmanager-single-put)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — begin and complete](#c-contract--begin-and-complete)
+4. [2. Domain — uploadkit API and job types](#d-domain--uploadkit-api-and-job-types)
+5. [3. Fake data — upload store in memory](#e-fake-data--upload-store-in-memory)
+6. [4. View models — wire the Sync tab](#f-view-models--wire-the-sync-tab)
+7. [5. Local — upload store on Room](#g-local--upload-store-on-room)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — WorkManager single PUT](#i-sync--workmanager-single-put)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** files under 5 MiB reach S3 through a WorkManager-driven upload that survives process death, and get a server-confirmed hash. Large files and resume are F07.
 - **Demo — offline:** airplane mode → captures wait on the Sync tab with a plain reason; nothing is red.
 - **Demo — signed in:** network back → photos upload with a progress notification; `adb shell am kill` mid-way → they still finish after WorkManager restarts the worker; the server's hash matches.
-- **Spec:** [04 Upload engine](../../feature-docs/02-upload-sync.md#04-upload-engine), [03-backend §7](../../feature-docs/03-backend.md#7-uploads).
+- **Spec:** [04 Upload engine](../../feature-docs/02-upload-sync.md#b-upload-engine), [03-backend §7](../../feature-docs/03-backend.md#g-uploads).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--begin-and-complete) | Contract | 1h | not start | `BeginUploadDTO`, `CompleteUploadDTO` |
-| [2](#2-domain--uploadkit-api-and-job-types) | Domain | 1h | not start | `uploadkit` records, states, `UploadStore` interface |
-| [3](#3-fake-data--upload-store-in-memory) | Fake data | 2h | not start | `UploadStoreImpl` in memory; real `UploadRepositoryImpl` |
-| [4](#4-view-models--wire-the-sync-tab) | View models | 6h | not start | Sync tab, today's files |
-| [5](#5-local--upload-store-on-room) | Local | 4h | not start | Upload jobs and parts in Room |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared upload endpoints |
-| [7](#7-sync--workmanager-single-put) | Sync | 14h | not start | Worker, foreground info, state machine, backoff |
+| [1](#c-contract--begin-and-complete) | Contract | 1h | not start | `BeginUploadDTO`, `CompleteUploadDTO` |
+| [2](#d-domain--uploadkit-api-and-job-types) | Domain | 1h | not start | `uploadkit` records, states, `UploadStore` interface |
+| [3](#e-fake-data--upload-store-in-memory) | Fake data | 2h | not start | `UploadStoreImpl` in memory; real `UploadRepositoryImpl` |
+| [4](#f-view-models--wire-the-sync-tab) | View models | 6h | not start | Sync tab, today's files |
+| [5](#g-local--upload-store-on-room) | Local | 4h | not start | Upload jobs and parts in Room |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared upload endpoints |
+| [7](#i-sync--workmanager-single-put) | Sync | 14h | not start | Worker, foreground info, state machine, backoff |
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -74,7 +74,7 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 1. Contract — begin and complete
+## C. Contract — begin and complete
 
 <dl><dd>
 
@@ -82,7 +82,7 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 2. Domain — uploadkit API and job types
+## D. Domain — uploadkit API and job types
 
 <dl><dd>
 
@@ -91,7 +91,7 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 3. Fake data — upload store in memory
+## E. Fake data — upload store in memory
 
 <dl><dd>
 
@@ -100,7 +100,7 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 4. View models — wire the Sync tab
+## F. View models — wire the Sync tab
 
 <dl><dd>
 
@@ -113,7 +113,7 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 5. Local — upload store on Room
+## G. Local — upload store on Room
 
 <dl><dd>
 
@@ -122,7 +122,7 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -130,17 +130,17 @@ app/src/main/AndroidManifest.xml                                                
 
 </dd></dl>
 
-## 7. Sync — WorkManager single PUT
+## I. Sync — WorkManager single PUT
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 | Action | File | Holds |
 |---|---|---|
-| <b class="tag-new">New</b> | `uploadkit/UploadStateMachine.kt` | Pure `reduce(state, event)` → new state + effects ([04.4](../../feature-docs/02-upload-sync.md#044-state-machine)) |
+| <b class="tag-new">New</b> | `uploadkit/UploadStateMachine.kt` | Pure `reduce(state, event)` → new state + effects ([04.4](../../feature-docs/02-upload-sync.md#iv-state-machine)) |
 | <b class="tag-new">New</b> | `uploadkit/UploadTransport.kt` | OkHttp: begin/complete through the API client, PUT through a separate client with no auth header; exact `Content-Length` |
 | <b class="tag-new">New</b> | `uploadkit/UploadCoordinator.kt` | Picks jobs by priority, `Semaphore(3)`, runs effects, persists every transition |
 | <b class="tag-new">New</b> | `uploadkit/UploadWorker.kt` | `CoroutineWorker`: `setForeground(ForegroundInfo(…, FOREGROUND_SERVICE_TYPE_DATA_SYNC))`, runs the coordinator until the queue is empty or stopped |
@@ -162,7 +162,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -176,7 +176,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -187,7 +187,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

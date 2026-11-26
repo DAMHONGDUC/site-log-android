@@ -11,39 +11,39 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — capture DTO](#1-contract--capture-dto)
-4. [2. Domain — record a capture](#2-domain--record-a-capture)
-5. [3. Fake data — camera and media in memory](#3-fake-data--camera-and-media-in-memory)
-6. [4. View models — wire the camera](#4-view-models--wire-the-camera)
-7. [5. Local — CameraX, disk, SHA-256](#5-local--camerax-disk-sha-256)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — captures join the engine](#7-sync--captures-join-the-engine)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — capture DTO](#c-contract--capture-dto)
+4. [2. Domain — record a capture](#d-domain--record-a-capture)
+5. [3. Fake data — camera and media in memory](#e-fake-data--camera-and-media-in-memory)
+6. [4. View models — wire the camera](#f-view-models--wire-the-camera)
+7. [5. Local — CameraX, disk, SHA-256](#g-local--camerax-disk-sha-256)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — captures join the engine](#i-sync--captures-join-the-engine)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** a photo is captured, written, hashed and linked to a location — offline, before any upload exists.
 - **Demo — offline:** airplane mode → project → location → photo with its hash; relaunch shows it.
 - **Demo — signed in:** the capture row (not the bytes) appears on the second device; bytes come with F06.
-- **Spec:** [02 Capture pipeline](../../feature-docs/01-field-work.md#02-capture-pipeline).
+- **Spec:** [02 Capture pipeline](../../feature-docs/01-field-work.md#c-capture-pipeline).
 - **Starts from:** F03 (`Capture` entity, `CaptureRepository`) and F04.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--capture-dto) | Contract | 1h | not start | `CaptureDTO` |
-| [2](#2-domain--record-a-capture) | Domain | 1h | not start | `CameraRepository`, `RecordCaptureUseCase` |
-| [3](#3-fake-data--camera-and-media-in-memory) | Fake data | 2h | not start | Real `CameraRepositoryImpl` over a bundled photo |
-| [4](#4-view-models--wire-the-camera) | View models | 3h | not start | Camera and review screens |
-| [5](#5-local--camerax-disk-sha-256) | Local | 14h | not start | CameraX, files, streamed SHA-256, location |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared captures table |
-| [7](#7-sync--captures-join-the-engine) | Sync | 1h | not start | Insert-only syncable table |
+| [1](#c-contract--capture-dto) | Contract | 1h | not start | `CaptureDTO` |
+| [2](#d-domain--record-a-capture) | Domain | 1h | not start | `CameraRepository`, `RecordCaptureUseCase` |
+| [3](#e-fake-data--camera-and-media-in-memory) | Fake data | 2h | not start | Real `CameraRepositoryImpl` over a bundled photo |
+| [4](#f-view-models--wire-the-camera) | View models | 3h | not start | Camera and review screens |
+| [5](#g-local--camerax-disk-sha-256) | Local | 14h | not start | CameraX, files, streamed SHA-256, location |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared captures table |
+| [7](#i-sync--captures-join-the-engine) | Sync | 1h | not start | Insert-only syncable table |
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -74,17 +74,17 @@ app/…/presentation/capture/camera/, capturereview/                       # 4
 
 </dd></dl>
 
-## 1. Contract — capture DTO
+## C. Contract — capture DTO
 
 <dl><dd>
 
-- Fields per [03-backend §6.3](../../feature-docs/03-backend.md#63-synced-tables): `projectId`, `sessionId`, `locationId`, `kind`, `sha256`, `byteSize`, `capturedAt`, `timeConfidence`, `latitude?`, `longitude?`, `horizontalAccuracy?`, `deviceModel`, `durationSeconds?`, `deviceReading?`, `remoteKey?`, `verificationCode?`, `excludedFromReport`, plus `id`, `rev`, `clientUpdatedAt`, `deletedAt`.
+- Fields per [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables): `projectId`, `sessionId`, `locationId`, `kind`, `sha256`, `byteSize`, `capturedAt`, `timeConfidence`, `latitude?`, `longitude?`, `horizontalAccuracy?`, `deviceModel`, `durationSeconds?`, `deviceReading?`, `remoteKey?`, `verificationCode?`, `excludedFromReport`, plus `id`, `rev`, `clientUpdatedAt`, `deletedAt`.
 - The mapper converts the domain names: `trustedTime` → `timeConfidence`, `durationMs` → `durationSeconds`, `isExcludedFromReport` → `excludedFromReport`.
 - Extensions from Android: `.jpg`, `.mp4`, `.m4a`.
 
 </dd></dl>
 
-## 2. Domain — record a capture
+## D. Domain — record a capture
 
 <dl><dd>
 
@@ -96,7 +96,7 @@ app/…/presentation/capture/camera/, capturereview/                       # 4
 
 </dd></dl>
 
-## 3. Fake data — camera and media in memory
+## E. Fake data — camera and media in memory
 
 <dl><dd>
 
@@ -106,7 +106,7 @@ app/…/presentation/capture/camera/, capturereview/                       # 4
 
 </dd></dl>
 
-## 4. View models — wire the camera
+## F. View models — wire the camera
 
 <dl><dd>
 
@@ -119,11 +119,11 @@ app/…/presentation/capture/camera/, capturereview/                       # 4
 
 </dd></dl>
 
-## 5. Local — CameraX, disk, SHA-256
+## G. Local — CameraX, disk, SHA-256
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -153,7 +153,7 @@ sequenceDiagram
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -161,13 +161,13 @@ sequenceDiagram
 2. Check free space (`StatFs(filesDir).availableBytes`) before video.
 3. Interruption: on `ON_STOP` while recording, `recording.stop()` → finalize → hash → save.
 4. Rotation: `OrientationEventListener` sets `targetRotation` on `ImageCapture` and `VideoCapture`.
-5. Pre-record buffer ([02.3](../../feature-docs/01-field-work.md#023-pre-record-buffer)) is off by default: build it last in this step, after photo and video work.
+5. Pre-record buffer ([02.3](../../feature-docs/01-field-work.md#iii-pre-record-buffer)) is off by default: build it last in this step, after photo and video work.
 
 </dd></dl>
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -175,7 +175,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## 7. Sync — captures join the engine
+## I. Sync — captures join the engine
 
 <dl><dd>
 
@@ -183,7 +183,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -194,7 +194,7 @@ sequenceDiagram
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
