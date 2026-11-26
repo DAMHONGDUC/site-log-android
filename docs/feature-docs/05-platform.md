@@ -183,7 +183,7 @@ flowchart LR
 | `google-services.json` missing | Step 4 of first-time setup |
 | KSP / Hilt "cannot find symbol" | `./gradlew clean`, rebuild; check the binding exists in `di/` |
 | Room "Schema export directory" warning | The `sitelog.room` plugin is missing on the module |
-| Emulator cannot reach the local backend | Use `10.0.2.2`, not `localhost` |
+| Emulator cannot reach the local backend, or uploads time out | Run `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` again (it resets when the emulator restarts) |
 | Google sign-in fails with code 10 | The machine's debug SHA-1 is not in the Firebase console |
 
 ---

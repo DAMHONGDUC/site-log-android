@@ -34,11 +34,12 @@
 
 | Env | Base URL | Used by | Firebase project |
 |---|---|---|---|
-| Local | `http://10.0.2.2:3000` (emulator → the Mac), `http://<mac-ip>:3000` (phone on the same Wi-Fi) | `debug` build type | `sitelog-dev` |
+| Local | `http://localhost:3000` (emulator, after `adb reverse`), `http://<mac-ip>:3000` (phone on the same Wi-Fi) | `debug` build type | `sitelog-dev` |
 | Staging | `https://api-staging.<domain>` | `debug`, `staging` | `sitelog-dev` |
 | Production | `https://api.<domain>` | `release` (Google Play) | `sitelog-prod` |
 
-- The emulator's `localhost` is the emulator itself: always `10.0.2.2` for the host machine.
+- The emulator's `localhost` is the emulator itself until `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` forwards the API and S3 ports to the Mac; run it each time the emulator starts.
+- Not `10.0.2.2`: a presigned URL is signed for `localhost:9000`, and sending it to another host fails with `SignatureDoesNotMatch`.
 - Files live in S3; the app uploads and downloads them **directly** with presigned URLs.
 
 ```mermaid
@@ -327,9 +328,10 @@ DELETE /devices/:token                                                       →
 
 <dl><dd>
 
-- Run the backend on the Mac: [site-log-be · local testing](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-testing-with-ios.md) (same server; only the client address differs).
-- Debug builds allow cleartext HTTP only to `10.0.2.2`, `localhost` and (when used) the Mac's LAN address through `app/src/debug/res/xml/network_security_config.xml`; release builds allow none.
-- A real phone: same Wi-Fi as the Mac, or `adb reverse tcp:3000 tcp:3000` and use `http://localhost:3000`.
+- Run the backend on the Mac: [site-log-be · local development](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-development.md) (`npm run dev:all`; §4 covers the emulator).
+- Debug builds allow cleartext HTTP only to `localhost` and (when used) the Mac's LAN address through `app/src/debug/res/xml/network_security_config.xml`; release builds allow none.
+- Emulator, or a phone over USB: `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000`, then `http://localhost:3000`.
+- A phone on the same Wi-Fi: `http://<mac-ip>:3000`, with the backend's `S3_ENDPOINT` set to `http://<mac-ip>:9000` so upload URLs point at the Mac.
 
 </dd></dl>
 

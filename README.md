@@ -141,7 +141,7 @@ site-log-android/
 | Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §10](docs/feature-docs/03-backend.md#10-push-registration)) | `platform: "android"` gets a data-only FCM message |
 | Firebase project (`sitelog-dev`, `sitelog-prod`) | An Android app in each Firebase project, SHA-1/SHA-256 fingerprints |
 | Design plan, mockups, Figma | Material 3 components, 48 dp touch targets |
-| Backend guides in site-log-be | Emulator reaches the Mac at `10.0.2.2`, not `localhost` |
+| Backend guides in site-log-be | Emulator reaches the Mac at `localhost` after `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` |
 
 </dd></dl>
 

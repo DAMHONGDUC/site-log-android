@@ -1641,7 +1641,7 @@ fun SiteLogTheme(
 | Backend piece | The Android app | Check |
 |---|---|---|
 | `GET /health` on staging | Nothing calls it yet | `adb shell` → `curl` is not on the phone; open `https://api-staging.<domain>/health` in Chrome on the emulator |
-| Local backend on the Mac | Debug builds reach it at `http://10.0.2.2:3000` | Chrome on the emulator → `http://10.0.2.2:3000/health` |
+| Local backend on the Mac | Debug builds reach it at `http://localhost:3000` after `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` | Chrome on the emulator → `http://localhost:3000/health` |
 
 </dd></dl>
 
@@ -1660,7 +1660,7 @@ fun SiteLogTheme(
 | File | Holds |
 |---|---|
 | `app/build.gradle.kts` `buildTypes` | `buildConfigField("String", "API_BASE_URL", …)` for `debug`, `staging`, `release` |
-| `app/src/debug/res/xml/network_security_config.xml` | Cleartext allowed to `10.0.2.2`, `localhost` and the Mac's LAN name only |
+| `app/src/debug/res/xml/network_security_config.xml` | Cleartext allowed to `localhost` and the Mac's LAN name only |
 | `app/src/debug/AndroidManifest.xml` | `android:networkSecurityConfig="@xml/network_security_config"` (merged into debug only) |
 
 - **Check:** a debug build logs `API_BASE_URL` at startup; the release APK's manifest has no network security config.
@@ -1671,14 +1671,13 @@ fun SiteLogTheme(
 
 <dl><dd>
 
-1. `buildConfig` is already on (application convention plugin); add `buildConfigField("String", "API_BASE_URL", …)` per build type: `debug` → `http://10.0.2.2:3000`, `staging` (`initWith(getByName("release"))`, debug signing) → staging URL, `release` → production URL.
+1. `buildConfig` is already on (application convention plugin); add `buildConfigField("String", "API_BASE_URL", …)` per build type: `debug` → `http://localhost:3000` (emulator after `adb reverse`), `staging` (`initWith(getByName("release"))`, debug signing) → staging URL, `release` → production URL.
 2. Only `di/` reads `BuildConfig.API_BASE_URL` and passes it to `HttpClient` (F02); no other class reads `BuildConfig`.
 3. Debug network config:
 
     ```xml
     <network-security-config>
         <domain-config cleartextTrafficPermitted="true">
-            <domain includeSubdomains="false">10.0.2.2</domain>
             <domain includeSubdomains="false">localhost</domain>
         </domain-config>
     </network-security-config>

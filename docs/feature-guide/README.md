@@ -83,7 +83,7 @@ flowchart LR
 | 3 Fake data | Real `<Feature>RepositoryImpl` over data source `Impl`s holding in-memory values | Repository maps, catches, logs; dev menu seeds and resets |
 | 4 View models | One `@HiltViewModel` per screen, wired into the skeleton | The feature runs end to end with **Continue offline** |
 | 5 Local | Data source `Impl` insides → Room, DataStore, Keystore, files, PlatformKit | Process death and relaunch keep everything; nothing above the data source changed |
-| 6 Backend | Shared with iOS in site-log-be | Staging (or local via `10.0.2.2`) answers the calls this feature makes |
+| 6 Backend | Shared with iOS in site-log-be | Staging (or local via `adb reverse`) answers the calls this feature makes |
 | 7 Sync | The local data source implements `SyncableLocalDataSource` and writes outbox rows; its table is added in `di/SyncTablesModule.kt` | Signed in: a second device sees the change |
 | Tests | Tests listed in the guide | `./gradlew testDebugUnitTest` green |
 
