@@ -12,18 +12,18 @@
 
 <dl><dd>
 
-1. [Composables](#1-composables)
-2. [State](#2-state)
-3. [Architecture](#3-architecture)
-4. [Strings](#4-strings)
-5. [Design system](#5-design-system)
-6. [Coroutines](#6-coroutines)
-7. [Quality](#7-quality)
-8. [PR checklist](#8-pr-checklist)
+1. [Composables](#a-composables)
+2. [State](#b-state)
+3. [Architecture](#c-architecture)
+4. [Strings](#d-strings)
+5. [Design system](#e-design-system)
+6. [Coroutines](#f-coroutines)
+7. [Quality](#g-quality)
+8. [PR checklist](#h-pr-checklist)
 
 </dd></dl>
 
-## 1. Composables
+## A. Composables
 
 <dl><dd>
 
@@ -68,7 +68,7 @@
 
 </dd></dl>
 
-## 2. State
+## B. State
 
 <dl><dd>
 
@@ -83,7 +83,7 @@
 
 </dd></dl>
 
-## 3. Architecture
+## C. Architecture
 
 <dl><dd>
 
@@ -95,7 +95,7 @@
 
 </dd></dl>
 
-## 4. Strings
+## D. Strings
 
 <dl><dd>
 
@@ -121,7 +121,7 @@
 
 </dd></dl>
 
-## 5. Design system
+## E. Design system
 
 <dl><dd>
 
@@ -150,7 +150,7 @@
 
 </dd></dl>
 
-## 6. Coroutines
+## F. Coroutines
 
 <dl><dd>
 
@@ -160,7 +160,7 @@
 
 </dd></dl>
 
-## 7. Quality
+## G. Quality
 
 <dl><dd>
 
@@ -172,7 +172,7 @@
 
 </dd></dl>
 
-## 8. PR checklist
+## H. PR checklist
 
 <dl><dd>
 
