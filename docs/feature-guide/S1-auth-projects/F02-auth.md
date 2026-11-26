@@ -11,37 +11,37 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — token and account](#1-contract--token-and-account)
-4. [2. Domain — auth types and use cases](#2-domain--auth-types-and-use-cases)
-5. [3. Fake data — auth data sources in memory](#3-fake-data--auth-data-sources-in-memory)
-6. [4. View models — sign in, account, sign out](#4-view-models--sign-in-account-sign-out)
-7. [5. Local — Firebase Auth and HttpClient](#5-local--firebase-auth-and-httpclient)
-8. [6. Backend — Firebase console and shared API](#6-backend--firebase-console-and-shared-api)
-9. [Tests (after the feature works)](#tests-after-the-feature-works)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — token and account](#c-contract--token-and-account)
+4. [2. Domain — auth types and use cases](#d-domain--auth-types-and-use-cases)
+5. [3. Fake data — auth data sources in memory](#e-fake-data--auth-data-sources-in-memory)
+6. [4. View models — sign in, account, sign out](#f-view-models--sign-in-account-sign-out)
+7. [5. Local — Firebase Auth and HttpClient](#g-local--firebase-auth-and-httpclient)
+8. [6. Backend — Firebase console and shared API](#h-backend--firebase-console-and-shared-api)
+9. [Tests (after the feature works)](#i-tests-after-the-feature-works)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** sign in with Google, Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.
 - **Demo — offline:** Continue offline still works; Settings › Account offers sign-in.
 - **Demo — signed in:** A2 → Google → tabs; relaunch in airplane mode goes straight in; the same Apple ID signs in on the iPhone too.
-- **Spec:** [08.1](../../feature-docs/02-upload-sync.md#081-offline-first-and-auth), [03-backend §5](../../feature-docs/03-backend.md#5-auth-and-account).
+- **Spec:** [08.1](../../feature-docs/02-upload-sync.md#i-offline-first-and-auth), [03-backend §5](../../feature-docs/03-backend.md#e-auth-and-account).
 - **Starts from:** F01 (`SignInViewModel` with logging stubs) and the skeleton `settings/account/`.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--token-and-account) | Contract | 1h | not start | Bearer token, `DeleteAccountDTO` |
-| [2](#2-domain--auth-types-and-use-cases) | Domain | 1h | not start | `AuthUser`, `AuthProvider`, `AuthError`, `AuthRepository`, use cases |
-| [3](#3-fake-data--auth-data-sources-in-memory) | Fake data | 1h | not start | Real `AuthRepositoryImpl` over in-memory data sources |
-| [4](#4-view-models--sign-in-account-sign-out) | View models | 4h | not start | A2 sign-in, Account, sign out, delete account |
-| [5](#5-local--firebase-auth-and-httpclient) | Local | 10h | not start | Firebase Auth, Credential Manager, `HttpClient` with token and 401 refresh |
-| [6](#6-backend--firebase-console-and-shared-api) | Backend | 1h | not start | Android app in Firebase, SHA fingerprints |
+| [1](#c-contract--token-and-account) | Contract | 1h | not start | Bearer token, `DeleteAccountDTO` |
+| [2](#d-domain--auth-types-and-use-cases) | Domain | 1h | not start | `AuthUser`, `AuthProvider`, `AuthError`, `AuthRepository`, use cases |
+| [3](#e-fake-data--auth-data-sources-in-memory) | Fake data | 1h | not start | Real `AuthRepositoryImpl` over in-memory data sources |
+| [4](#f-view-models--sign-in-account-sign-out) | View models | 4h | not start | A2 sign-in, Account, sign out, delete account |
+| [5](#g-local--firebase-auth-and-httpclient) | Local | 10h | not start | Firebase Auth, Credential Manager, `HttpClient` with token and 401 refresh |
+| [6](#h-backend--firebase-console-and-shared-api) | Backend | 1h | not start | Android app in Firebase, SHA fingerprints |
 | — | Sync | — | — | No synced table |
 
 ```mermaid
@@ -57,7 +57,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -74,11 +74,11 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 
 </dd></dl>
 
-## 1. Contract — token and account
+## C. Contract — token and account
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -96,11 +96,11 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 
 </dd></dl>
 
-## 2. Domain — auth types and use cases
+## D. Domain — auth types and use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -118,11 +118,11 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 
 </dd></dl>
 
-## 3. Fake data — auth data sources in memory
+## E. Fake data — auth data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -140,11 +140,11 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 
 </dd></dl>
 
-## 4. View models — sign in, account, sign out
+## F. View models — sign in, account, sign out
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -161,11 +161,11 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 
 </dd></dl>
 
-## 5. Local — Firebase Auth and HttpClient
+## G. Local — Firebase Auth and HttpClient
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -195,7 +195,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -208,11 +208,11 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — Firebase console and shared API
+## H. Backend — Firebase console and shared API
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -227,7 +227,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## I. Tests (after the feature works)
 
 <dl><dd>
 
@@ -238,7 +238,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 

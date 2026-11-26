@@ -11,36 +11,36 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — project, session, location DTOs](#1-contract--project-session-location-dtos)
-4. [2. Domain — sync-ready entities, interfaces, use cases](#2-domain--sync-ready-entities-interfaces-use-cases)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — wire the Projects screens](#4-view-models--wire-the-projects-screens)
-7. [5. Local — Room](#5-local--room)
-8. [6. Backend — shared](#6-backend--shared)
-9. [Tests (after the feature works)](#tests-after-the-feature-works)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — project, session, location DTOs](#c-contract--project-session-location-dtos)
+4. [2. Domain — sync-ready entities, interfaces, use cases](#d-domain--sync-ready-entities-interfaces-use-cases)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — wire the Projects screens](#f-view-models--wire-the-projects-screens)
+7. [5. Local — Room](#g-local--room)
+8. [6. Backend — shared](#h-backend--shared)
+9. [Tests (after the feature works)](#i-tests-after-the-feature-works)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** projects, sessions and locations end to end on the phone, with every field the sync engine (F04) needs.
 - **Demo — offline:** project → 80 generated locations → walkthrough, in airplane mode, kept after process death.
 - **Demo — signed in:** the same flow; data moves between devices in F04.
-- **Spec:** [01](../../feature-docs/01-field-work.md#01-projects-sessions-locations), [00 §3](../../feature-docs/00-overview.md#3-data-model), [03-backend §6.3](../../feature-docs/03-backend.md#63-synced-tables).
+- **Spec:** [01](../../feature-docs/01-field-work.md#b-projects-sessions-locations), [00 §3](../../feature-docs/00-overview.md#d-data-model), [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--project-session-location-dtos) | Contract | 1h | not start | `@Serializable` DTOs |
-| [2](#2-domain--sync-ready-entities-interfaces-use-cases) | Domain | 4h | not start | Entities, interfaces, use cases |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 2h | not start | Real repositories over in-memory data sources |
-| [4](#4-view-models--wire-the-projects-screens) | View models | 10h | not start | Projects screens |
-| [5](#5-local--room) | Local | 15h | not start | Room entities, DAOs, database v1, exported schema |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared tables on staging |
+| [1](#c-contract--project-session-location-dtos) | Contract | 1h | not start | `@Serializable` DTOs |
+| [2](#d-domain--sync-ready-entities-interfaces-use-cases) | Domain | 4h | not start | Entities, interfaces, use cases |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 2h | not start | Real repositories over in-memory data sources |
+| [4](#f-view-models--wire-the-projects-screens) | View models | 10h | not start | Projects screens |
+| [5](#g-local--room) | Local | 15h | not start | Room entities, DAOs, database v1, exported schema |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared tables on staging |
 | — | Sync | — | — | Done in F04 |
 
 ```mermaid
@@ -53,7 +53,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -71,11 +71,11 @@ app/…/presentation/projects/ projectlist/ newproject/ projectdetail/ startsess
 
 </dd></dl>
 
-## 1. Contract — project, session, location DTOs
+## C. Contract — project, session, location DTOs
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -92,11 +92,11 @@ app/…/presentation/projects/ projectlist/ newproject/ projectdetail/ startsess
 
 </dd></dl>
 
-## 2. Domain — sync-ready entities, interfaces, use cases
+## D. Domain — sync-ready entities, interfaces, use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -116,7 +116,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -128,11 +128,11 @@ stateDiagram-v2
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -148,11 +148,11 @@ stateDiagram-v2
 
 </dd></dl>
 
-## 4. View models — wire the Projects screens
+## F. View models — wire the Projects screens
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -179,7 +179,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -193,16 +193,16 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Local — Room
+## G. Local — Room
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types and methods; inside they use Room DAOs.
-- **Spec:** [00 §3.4](../../feature-docs/00-overview.md#34-schema-versioning).
+- **Spec:** [00 §3.4](../../feature-docs/00-overview.md#iv-schema-versioning).
 
 | Action | File | Holds |
 |---|---|---|
@@ -226,7 +226,7 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -236,7 +236,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## I. Tests (after the feature works)
 
 <dl><dd>
 
@@ -247,7 +247,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 
