@@ -11,34 +11,34 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Components to Figma](#1-components-to-figma)
-3. [2–7. Screens to Figma](#27-screens-to-figma)
-4. [8. Dark theme, states, imagery](#8-dark-theme-states-imagery)
-5. [9. Accessibility re-check and release](#9-accessibility-re-check-and-release)
-6. [10. Optional — screenshot tests](#10-optional--screenshot-tests)
-7. [11. Backend — shared](#11-backend--shared)
-8. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Components to Figma](#b-components-to-figma)
+3. [2–7. Screens to Figma](#c-27-screens-to-figma)
+4. [8. Dark theme, states, imagery](#d-dark-theme-states-imagery)
+5. [9. Accessibility re-check and release](#e-accessibility-re-check-and-release)
+6. [10. Optional — screenshot tests](#f-optional--screenshot-tests)
+7. [11. Backend — shared](#g-backend--shared)
+8. [Feature done](#h-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** take every screen from the ~30% skeleton to Figma, on real logic, then release on Google Play.
 - **Demo:** every screen matches Figma side by side in light and dark; the release is rolled out to production.
-- **Specs:** [design plan](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md), [Android screens](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/3-android.html), [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) (page 03 Android), [compose rules §5](../../compose-rules.md#5-design-system).
+- **Specs:** [design plan](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md), [Android screens](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/3-android.html), [Figma file](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design) (page 03 Android), [compose rules §5](../../compose-rules.md#e-design-system).
 - F18 changes how screens look, never what they do. Figma board ids (S1–S11) name design boards, not sprints.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-components-to-figma) | UI | 6h | not start | Components to Figma |
-| [2–7](#27-screens-to-figma) | UI | 31h | not start | Figma S1–S11 screens |
-| [8](#8-dark-theme-states-imagery) | UI | 5h | not start | Dark theme, empty / error / offline states, imagery |
-| [9](#9-accessibility-re-check-and-release) | Release | 6h | not start | Accessibility re-check, listing, Data safety, rollout |
-| [10](#10-optional--screenshot-tests) | Tests | 6h | optional | Roborazzi for `DSGallery` and every screen |
-| [11](#11-backend--shared) | Backend | 0h | not start | Production already live |
+| [1](#b-components-to-figma) | UI | 6h | not start | Components to Figma |
+| [2–7](#c-27-screens-to-figma) | UI | 31h | not start | Figma S1–S11 screens |
+| [8](#d-dark-theme-states-imagery) | UI | 5h | not start | Dark theme, empty / error / offline states, imagery |
+| [9](#e-accessibility-re-check-and-release) | Release | 6h | not start | Accessibility re-check, listing, Data safety, rollout |
+| [10](#f-optional--screenshot-tests) | Tests | 6h | optional | Roborazzi for `DSGallery` and every screen |
+| [11](#g-backend--shared) | Backend | 0h | not start | Production already live |
 
 ```mermaid
 flowchart LR
@@ -48,7 +48,7 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Components to Figma
+## B. Components to Figma
 
 <dl><dd>
 
@@ -57,7 +57,7 @@ flowchart LR
 
 </dd></dl>
 
-## 2–7. Screens to Figma
+## C. 2–7. Screens to Figma
 
 <dl><dd>
 
@@ -74,7 +74,7 @@ flowchart LR
 
 </dd></dl>
 
-## 8. Dark theme, states, imagery
+## D. Dark theme, states, imagery
 
 <dl><dd>
 
@@ -82,7 +82,7 @@ flowchart LR
 
 </dd></dl>
 
-## 9. Accessibility re-check and release
+## E. Accessibility re-check and release
 
 <dl><dd>
 
@@ -95,7 +95,7 @@ flowchart LR
 
 </dd></dl>
 
-## 10. Optional — screenshot tests
+## F. Optional — screenshot tests
 
 <dl><dd>
 
@@ -103,7 +103,7 @@ flowchart LR
 
 </dd></dl>
 
-## 11. Backend — shared
+## G. Backend — shared
 
 <dl><dd>
 
@@ -111,7 +111,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## H. Feature done
 
 <dl><dd>
 
