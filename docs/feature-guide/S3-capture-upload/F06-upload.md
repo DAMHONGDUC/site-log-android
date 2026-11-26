@@ -32,7 +32,7 @@
 - **Goal:** files under 5 MiB reach S3 through a WorkManager-driven upload that survives process death, and get a server-confirmed hash. Large files and resume are F07.
 - **Demo — offline:** airplane mode → captures wait on the Sync tab with a plain reason; nothing is red.
 - **Demo — signed in:** network back → photos upload with a progress notification; `adb shell am kill` mid-way → they still finish after WorkManager restarts the worker; the server's hash matches.
-- **Spec:** [04 Upload engine](../../feature-docs/02-upload-sync.md#b-upload-engine), [03-backend §7](../../feature-docs/03-backend.md#g-uploads).
+- **Spec:** [04 Upload engine](../../feature-docs/02-upload-sync.md#b-upload-engine), [03-backend §G](../../feature-docs/03-backend.md#g-uploads).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|

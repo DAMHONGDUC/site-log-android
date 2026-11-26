@@ -75,7 +75,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 <dl><dd>
 
-- `issues` (with pin columns `planSheetId`, `pinX`, `pinY`), `issue_captures` (insert-only), `phrases` (same text merges) per [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables).
+- `issues` (with pin columns `planSheetId`, `pinX`, `pinY`), `issue_captures` (insert-only), `phrases` (same text merges) per [03-backend §F.III](../../feature-docs/03-backend.md#iii-synced-tables).
 
 </dd></dl>
 

@@ -32,7 +32,7 @@
 - **Goal:** one engine that moves every synced table between devices (Android and iOS); projects, sessions and locations go first.
 - **Demo — offline:** edits queue in the outbox; the Sync tab says how many are waiting; process death keeps them.
 - **Demo — signed in:** an Android phone and an iPhone on one account converge within one interval; deletes propagate; an exported session never reopens.
-- **Spec:** [08.2](../../feature-docs/02-upload-sync.md#ii-protocol-1), [08.3](../../feature-docs/02-upload-sync.md#iii-client-engine), [03-backend §6](../../feature-docs/03-backend.md#f-sync).
+- **Spec:** [08.2](../../feature-docs/02-upload-sync.md#ii-protocol-1), [08.3](../../feature-docs/02-upload-sync.md#iii-client-engine), [03-backend §F](../../feature-docs/03-backend.md#f-sync).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|

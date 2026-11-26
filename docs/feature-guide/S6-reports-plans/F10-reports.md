@@ -32,7 +32,7 @@
 - **Goal:** a signed, branded PDF and a CSV from one session snapshot; every sensitive action written to an HMAC-chained audit log.
 - **Demo — offline:** session → report builder → branding → two signatures → PDF + CSV shared in airplane mode; the audit chain verifies at launch.
 - **Demo — signed in:** branding appears on the second device; a code printed in the PDF resolves at `GET /verify/:code`.
-- **Spec:** [05](../../feature-docs/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3](../../feature-docs/04-reporting-security.md#iii-audit-log), [03-backend §8](../../feature-docs/03-backend.md#h-verify).
+- **Spec:** [05](../../feature-docs/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3](../../feature-docs/04-reporting-security.md#iii-audit-log), [03-backend §H](../../feature-docs/03-backend.md#h-verify).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
