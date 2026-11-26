@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — issue DTOs](#1-contract--issue-dtos)
-4. [2. Domain — issues, pairing, carry-over](#2-domain--issues-pairing-carry-over)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — wire the issues screens](#4-view-models--wire-the-issues-screens)
-7. [5. Local — Room and dictation](#5-local--room-and-dictation)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — issues join the engine](#7-sync--issues-join-the-engine)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — issue DTOs](#c-contract--issue-dtos)
+4. [2. Domain — issues, pairing, carry-over](#d-domain--issues-pairing-carry-over)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — wire the issues screens](#f-view-models--wire-the-issues-screens)
+7. [5. Local — Room and dictation](#g-local--room-and-dictation)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — issues join the engine](#i-sync--issues-join-the-engine)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.
 - **Demo — offline:** issue logged by voice → re-checked next session → closed; the pair shows on the issue.
 - **Demo — signed in:** the issue and its pair appear on the second device.
-- **Spec:** [03](../../feature-docs/01-field-work.md#03-issues-and-before-after-pairing), [12.3](../../feature-docs/01-field-work.md#123-dictation-and-voice-notes).
+- **Spec:** [03](../../feature-docs/01-field-work.md#d-issues-and-before-after-pairing), [12.3](../../feature-docs/01-field-work.md#iii-dictation-and-voice-notes).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--issue-dtos) | Contract | 1h | not start | `IssueDTO`, `IssueCaptureDTO`, `PhraseDTO` |
-| [2](#2-domain--issues-pairing-carry-over) | Domain | 3h | not start | Entities, pure pairing, close, carry-over |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 3h | not start | Real repositories over in-memory data sources |
-| [4](#4-view-models--wire-the-issues-screens) | View models | 7h | not start | Sheet, list, detail, verification camera, outcome |
-| [5](#5-local--room-and-dictation) | Local | 8h | not start | Room, on-device `SpeechRecognizer` |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared issues tables |
-| [7](#7-sync--issues-join-the-engine) | Sync | 2h | not start | Three tables syncable |
+| [1](#c-contract--issue-dtos) | Contract | 1h | not start | `IssueDTO`, `IssueCaptureDTO`, `PhraseDTO` |
+| [2](#d-domain--issues-pairing-carry-over) | Domain | 3h | not start | Entities, pure pairing, close, carry-over |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 3h | not start | Real repositories over in-memory data sources |
+| [4](#f-view-models--wire-the-issues-screens) | View models | 7h | not start | Sheet, list, detail, verification camera, outcome |
+| [5](#g-local--room-and-dictation) | Local | 8h | not start | Room, on-device `SpeechRecognizer` |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared issues tables |
+| [7](#i-sync--issues-join-the-engine) | Sync | 2h | not start | Three tables syncable |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -71,15 +71,15 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## 1. Contract — issue DTOs
+## C. Contract — issue DTOs
 
 <dl><dd>
 
-- `issues` (with pin columns `planSheetId`, `pinX`, `pinY`), `issue_captures` (insert-only), `phrases` (same text merges) per [03-backend §6.3](../../feature-docs/03-backend.md#63-synced-tables).
+- `issues` (with pin columns `planSheetId`, `pinX`, `pinY`), `issue_captures` (insert-only), `phrases` (same text merges) per [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables).
 
 </dd></dl>
 
-## 2. Domain — issues, pairing, carry-over
+## D. Domain — issues, pairing, carry-over
 
 <dl><dd>
 
@@ -93,7 +93,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
@@ -101,7 +101,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## 4. View models — wire the issues screens
+## F. View models — wire the issues screens
 
 <dl><dd>
 
@@ -116,7 +116,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## 5. Local — Room and dictation
+## G. Local — Room and dictation
 
 <dl><dd>
 
@@ -131,7 +131,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -139,7 +139,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## 7. Sync — issues join the engine
+## I. Sync — issues join the engine
 
 <dl><dd>
 
@@ -147,7 +147,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -159,7 +159,7 @@ app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcam
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

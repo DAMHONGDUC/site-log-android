@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — annotation DTO](#1-contract--annotation-dto)
-4. [2. Domain — annotation types](#2-domain--annotation-types)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — markup and stamp](#4-view-models--markup-and-stamp)
-7. [5. Local — vector rendering](#5-local--vector-rendering)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — annotations and trusted time](#7-sync--annotations-and-trusted-time)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — annotation DTO](#c-contract--annotation-dto)
+4. [2. Domain — annotation types](#d-domain--annotation-types)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — markup and stamp](#f-view-models--markup-and-stamp)
+7. [5. Local — vector rendering](#g-local--vector-rendering)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — annotations and trusted time](#i-sync--annotations-and-trusted-time)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.
 - **Demo — offline:** mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.
 - **Demo — signed in:** markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset.
-- **Spec:** [12](../../feature-docs/01-field-work.md#12-annotation-and-verifiable-stamps).
+- **Spec:** [12](../../feature-docs/01-field-work.md#g-annotation-and-verifiable-stamps).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--annotation-dto) | Contract | 1h | not start | `AnnotationDTO` |
-| [2](#2-domain--annotation-types) | Domain | 1h | not start | `AnnotationShape`, `NormalizedPoint`, `TrustedTimestamp` |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `AnnotationRepositoryImpl` |
-| [4](#4-view-models--markup-and-stamp) | View models | 4h | not start | Markup editor, stamp preview |
-| [5](#5-local--vector-rendering) | Local | 7h | not start | Compose canvas layer, stamped derivative |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared annotations table |
-| [7](#7-sync--annotations-and-trusted-time) | Sync | 7h | not start | Annotations syncable; clock offset |
+| [1](#c-contract--annotation-dto) | Contract | 1h | not start | `AnnotationDTO` |
+| [2](#d-domain--annotation-types) | Domain | 1h | not start | `AnnotationShape`, `NormalizedPoint`, `TrustedTimestamp` |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `AnnotationRepositoryImpl` |
+| [4](#f-view-models--markup-and-stamp) | View models | 4h | not start | Markup editor, stamp preview |
+| [5](#g-local--vector-rendering) | Local | 7h | not start | Compose canvas layer, stamped derivative |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared annotations table |
+| [7](#i-sync--annotations-and-trusted-time) | Sync | 7h | not start | Annotations syncable; clock offset |
 
 ```mermaid
 flowchart LR
@@ -54,7 +54,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -71,7 +71,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## 1. Contract — annotation DTO
+## C. Contract — annotation DTO
 
 <dl><dd>
 
@@ -79,16 +79,16 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## 2. Domain — annotation types
+## D. Domain — annotation types
 
 <dl><dd>
 
-- `AnnotationShape` as a `@Serializable sealed interface` with `@SerialName` discriminators matching the iOS `Codable` output ([12.1](../../feature-docs/01-field-work.md#121-annotation-layer)).
+- `AnnotationShape` as a `@Serializable sealed interface` with `@SerialName` discriminators matching the iOS `Codable` output ([12.1](../../feature-docs/01-field-work.md#i-annotation-layer)).
 - `ComputeTimeConfidenceUseCase` is pure: offset age, size, clock jump, boot count → `TimeConfidence`.
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
@@ -96,7 +96,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## 4. View models — markup and stamp
+## F. View models — markup and stamp
 
 <dl><dd>
 
@@ -109,7 +109,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## 5. Local — vector rendering
+## G. Local — vector rendering
 
 <dl><dd>
 
@@ -124,7 +124,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -132,7 +132,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## 7. Sync — annotations and trusted time
+## I. Sync — annotations and trusted time
 
 <dl><dd>
 
@@ -141,7 +141,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -153,7 +153,7 @@ app/…/presentation/annotation/markup/, stamp/
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
