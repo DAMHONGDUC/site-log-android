@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — FCM payload and device token](#1-contract--fcm-payload-and-device-token)
-4. [2. Domain — deep link parser](#2-domain--deep-link-parser)
-5. [3. Fake data — token data source in memory](#3-fake-data--token-data-source-in-memory)
-6. [4. View models — permission and settings](#4-view-models--permission-and-settings)
-7. [5. Local — FCM service, intent filter, router](#5-local--fcm-service-intent-filter-router)
-8. [6. Backend — FCM in site-log-be](#6-backend--fcm-in-site-log-be)
-9. [7. Sync — token to the backend](#7-sync--token-to-the-backend)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — FCM payload and device token](#c-contract--fcm-payload-and-device-token)
+4. [2. Domain — deep link parser](#d-domain--deep-link-parser)
+5. [3. Fake data — token data source in memory](#e-fake-data--token-data-source-in-memory)
+6. [4. View models — permission and settings](#f-view-models--permission-and-settings)
+7. [5. Local — FCM service, intent filter, router](#g-local--fcm-service-intent-filter-router)
+8. [6. Backend — FCM in site-log-be](#h-backend--fcm-in-site-log-be)
+9. [7. Sync — token to the backend](#i-sync--token-to-the-backend)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** a push carries only a destination; `sitelog://<route>/<id>` is parsed once and routed, even after a cold start; the app works fully with notifications denied.
 - **Demo — offline:** `adb shell am start -W -a android.intent.action.VIEW -d "sitelog://session/42" com.dd.sitelog` opens the session; denying notifications changes nothing else.
 - **Demo — signed in:** a verified upload sends an FCM message; tapping the notification opens the session.
-- **Spec:** [18](../../feature-docs/05-platform.md#18-push-notifications-and-deep-links), [03-backend §10](../../feature-docs/03-backend.md#10-push-registration).
+- **Spec:** [18](../../feature-docs/05-platform.md#f-push-notifications-and-deep-links), [03-backend §10](../../feature-docs/03-backend.md#j-push-registration).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--fcm-payload-and-device-token) | Contract | 1h | not start | Data payload; `POST /devices` with `platform` |
-| [2](#2-domain--deep-link-parser) | Domain | 1h | not start | Pure `DeepLink` parser |
-| [3](#3-fake-data--token-data-source-in-memory) | Fake data | 1h | not start | Real `PushRepositoryImpl` |
-| [4](#4-view-models--permission-and-settings) | View models | 2h | not start | Permission moment (N1, N2), Notifications screen (N4) |
-| [5](#5-local--fcm-service-intent-filter-router) | Local | 4h | not start | FCM service, channels, intent filter, router |
-| [6](#6-backend--fcm-in-site-log-be) | Backend | 0h | not start | Shared FCM sender: check only |
-| [7](#7-sync--token-to-the-backend) | Sync | 2h | not start | Token registered through `HttpClient` |
+| [1](#c-contract--fcm-payload-and-device-token) | Contract | 1h | not start | Data payload; `POST /devices` with `platform` |
+| [2](#d-domain--deep-link-parser) | Domain | 1h | not start | Pure `DeepLink` parser |
+| [3](#e-fake-data--token-data-source-in-memory) | Fake data | 1h | not start | Real `PushRepositoryImpl` |
+| [4](#f-view-models--permission-and-settings) | View models | 2h | not start | Permission moment (N1, N2), Notifications screen (N4) |
+| [5](#g-local--fcm-service-intent-filter-router) | Local | 4h | not start | FCM service, channels, intent filter, router |
+| [6](#h-backend--fcm-in-site-log-be) | Backend | 0h | not start | Shared FCM sender: check only |
+| [7](#i-sync--token-to-the-backend) | Sync | 2h | not start | Token registered through `HttpClient` |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -70,7 +70,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 1. Contract — FCM payload and device token
+## C. Contract — FCM payload and device token
 
 <dl><dd>
 
@@ -79,7 +79,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 2. Domain — deep link parser
+## D. Domain — deep link parser
 
 <dl><dd>
 
@@ -87,7 +87,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 3. Fake data — token data source in memory
+## E. Fake data — token data source in memory
 
 <dl><dd>
 
@@ -95,7 +95,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 4. View models — permission and settings
+## F. View models — permission and settings
 
 <dl><dd>
 
@@ -103,7 +103,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 5. Local — FCM service, intent filter, router
+## G. Local — FCM service, intent filter, router
 
 <dl><dd>
 
@@ -116,7 +116,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 6. Backend — FCM in site-log-be
+## H. Backend — FCM in site-log-be
 
 <dl><dd>
 
@@ -125,7 +125,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## 7. Sync — token to the backend
+## I. Sync — token to the backend
 
 <dl><dd>
 
@@ -133,7 +133,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -144,7 +144,7 @@ app/src/main/AndroidManifest.xml          # intent-filter, service, channels
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

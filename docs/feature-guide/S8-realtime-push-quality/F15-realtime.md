@@ -11,36 +11,36 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — WebSocket messages](#1-contract--websocket-messages)
-4. [2. Domain — upload events](#2-domain--upload-events)
-5. [3. Fake data — events on a timer](#3-fake-data--events-on-a-timer)
-6. [4. View models — live state on the Sync tab](#4-view-models--live-state-on-the-sync-tab)
-7. [5. Backend — shared](#5-backend--shared)
-8. [6. Sync — OkHttp WebSocket](#6-sync--okhttp-websocket)
-9. [Tests (after the feature works)](#tests-after-the-feature-works)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — WebSocket messages](#c-contract--websocket-messages)
+4. [2. Domain — upload events](#d-domain--upload-events)
+5. [3. Fake data — events on a timer](#e-fake-data--events-on-a-timer)
+6. [4. View models — live state on the Sync tab](#f-view-models--live-state-on-the-sync-tab)
+7. [5. Backend — shared](#g-backend--shared)
+8. [6. Sync — OkHttp WebSocket](#h-sync--okhttp-websocket)
+9. [Tests (after the feature works)](#i-tests-after-the-feature-works)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** an observation-only channel tells the app what the server has confirmed; uploads turn `verified` or `mismatch` live.
 - **Demo — offline:** no channel: the Sync tab is only slower, never red.
 - **Demo — signed in:** uploads turn “verified” as events arrive; a tampered object shows as a mismatch.
-- **Spec:** [10](../../feature-docs/02-upload-sync.md#10-realtime-progress-channel), [03-backend §9](../../feature-docs/03-backend.md#9-realtime-channel).
+- **Spec:** [10](../../feature-docs/02-upload-sync.md#d-realtime-progress-channel), [03-backend §9](../../feature-docs/03-backend.md#i-realtime-channel).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--websocket-messages) | Contract | 1h | not start | Sealed `RealtimeMessage` |
-| [2](#2-domain--upload-events) | Domain | 1h | not start | `UploadEvent`, `RealtimeRepository` |
-| [3](#3-fake-data--events-on-a-timer) | Fake data | 1h | not start | Timer data source |
-| [4](#4-view-models--live-state-on-the-sync-tab) | View models | 2h | not start | Live state on U1 |
-| [5](#5-backend--shared) | Backend | 0h | not start | Shared `/ws`, verify worker |
-| [6](#6-sync--okhttp-websocket) | Sync | 8h | not start | Client and reconnect |
+| [1](#c-contract--websocket-messages) | Contract | 1h | not start | Sealed `RealtimeMessage` |
+| [2](#d-domain--upload-events) | Domain | 1h | not start | `UploadEvent`, `RealtimeRepository` |
+| [3](#e-fake-data--events-on-a-timer) | Fake data | 1h | not start | Timer data source |
+| [4](#f-view-models--live-state-on-the-sync-tab) | View models | 2h | not start | Live state on U1 |
+| [5](#g-backend--shared) | Backend | 0h | not start | Shared `/ws`, verify worker |
+| [6](#h-sync--okhttp-websocket) | Sync | 8h | not start | Client and reconnect |
 | — | Local | — | — | Events update the F06 upload store |
 
 ```mermaid
@@ -53,7 +53,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -66,7 +66,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## 1. Contract — WebSocket messages
+## C. Contract — WebSocket messages
 
 <dl><dd>
 
@@ -74,7 +74,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## 2. Domain — upload events
+## D. Domain — upload events
 
 <dl><dd>
 
@@ -82,7 +82,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## 3. Fake data — events on a timer
+## E. Fake data — events on a timer
 
 <dl><dd>
 
@@ -90,7 +90,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## 4. View models — live state on the Sync tab
+## F. View models — live state on the Sync tab
 
 <dl><dd>
 
@@ -98,7 +98,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## 5. Backend — shared
+## G. Backend — shared
 
 <dl><dd>
 
@@ -106,7 +106,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## 6. Sync — OkHttp WebSocket
+## H. Sync — OkHttp WebSocket
 
 <dl><dd>
 
@@ -122,7 +122,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## Tests (after the feature works)
+## I. Tests (after the feature works)
 
 <dl><dd>
 
@@ -133,7 +133,7 @@ app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + netw
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 

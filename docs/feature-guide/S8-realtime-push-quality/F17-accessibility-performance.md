@@ -11,26 +11,26 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Polish — accessibility pass](#1-polish--accessibility-pass)
-3. [2. Release — budgets, Baseline Profile, Data safety, feedback](#2-release--budgets-baseline-profile-data-safety-feedback)
-4. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Polish — accessibility pass](#b-polish--accessibility-pass)
+3. [2. Release — budgets, Baseline Profile, Data safety, feedback](#c-release--budgets-baseline-profile-data-safety-feedback)
+4. [Feature done](#d-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.
 - **Demo — offline:** TalkBack walk unlock → projects → capture → report.
 - **Demo — signed in:** the same walk with sync running; profiling scenarios on a release build.
-- **Spec:** [19](../../feature-docs/05-platform.md#19-performance-profiling), [compose rules §7](../../compose-rules.md#7-quality).
+- **Spec:** [19](../../feature-docs/05-platform.md#g-performance-profiling), [compose rules §7](../../compose-rules.md#g-quality).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-polish--accessibility-pass) | Polish | 8h | not start | Labels, semantics, focus order, 48 dp targets |
-| [2](#2-release--budgets-baseline-profile-data-safety-feedback) | Release | 6h | not start | Traces, Baseline Profile, Data safety draft, feedback |
+| [1](#b-polish--accessibility-pass) | Polish | 8h | not start | Labels, semantics, focus order, 48 dp targets |
+| [2](#c-release--budgets-baseline-profile-data-safety-feedback) | Release | 6h | not start | Traces, Baseline Profile, Data safety draft, feedback |
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,7 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Polish — accessibility pass
+## B. Polish — accessibility pass
 
 <dl><dd>
 
@@ -62,20 +62,20 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Release — budgets, Baseline Profile, Data safety, feedback
+## C. Release — budgets, Baseline Profile, Data safety, feedback
 
 <dl><dd>
 
 | Task | Holds |
 |---|---|
-| Budgets | Scenarios 1–6 of [19](../../feature-docs/05-platform.md#19-performance-profiling) on a mid-range phone; traces saved under `docs/perf/` with device and API level |
+| Budgets | Scenarios 1–6 of [19](../../feature-docs/05-platform.md#g-performance-profiling) on a mid-range phone; traces saved under `docs/perf/` with device and API level |
 | Baseline Profile | `:benchmark` module with Macrobenchmark; `BaselineProfileRule` for cold start and the survey list; profile shipped in the AAB |
 | Data safety | Draft in Play Console: location (optional, on device and synced), photos/videos (user content, synced), crash logs, device IDs; encryption in transit; deletion request link |
 | Feedback | Close or ticket every internal-testing report |
 
 </dd></dl>
 
-## Feature done
+## D. Feature done
 
 <dl><dd>
 
