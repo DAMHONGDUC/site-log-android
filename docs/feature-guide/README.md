@@ -12,15 +12,15 @@
 
 <dl><dd>
 
-1. [Sprint board](#sprint-board)
-2. [How every feature runs](#how-every-feature-runs)
-3. [Overview first](#overview-first)
-4. [Rules](#rules)
-5. [How to read a guide](#how-to-read-a-guide)
+1. [Sprint board](#a-sprint-board)
+2. [How every feature runs](#b-how-every-feature-runs)
+3. [Overview first](#c-overview-first)
+4. [Rules](#d-rules)
+5. [How to read a guide](#e-how-to-read-a-guide)
 
 </dd></dl>
 
-## Sprint board
+## A. Sprint board
 
 <dl><dd>
 
@@ -61,7 +61,7 @@ flowchart LR
 
 </dd></dl>
 
-## How every feature runs
+## B. How every feature runs
 
 <dl><dd>
 
@@ -92,7 +92,7 @@ flowchart LR
 
 </dd></dl>
 
-## Overview first
+## C. Overview first
 
 <dl><dd>
 
@@ -106,7 +106,7 @@ flowchart LR
 
 </dd></dl>
 
-## Rules
+## D. Rules
 
 <dl><dd>
 
@@ -120,7 +120,7 @@ flowchart LR
 
 </dd></dl>
 
-## How to read a guide
+## E. How to read a guide
 
 <dl><dd>
 
