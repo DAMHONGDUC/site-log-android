@@ -31,7 +31,7 @@
 - **Goal:** an observation-only channel tells the app what the server has confirmed; uploads turn `verified` or `mismatch` live.
 - **Demo — offline:** no channel: the Sync tab is only slower, never red.
 - **Demo — signed in:** uploads turn “verified” as events arrive; a tampered object shows as a mismatch.
-- **Spec:** [10](../../feature-docs/02-upload-sync.md#d-realtime-progress-channel), [03-backend §9](../../feature-docs/03-backend.md#i-realtime-channel).
+- **Spec:** [10](../../feature-docs/02-upload-sync.md#d-realtime-progress-channel), [03-backend §I](../../feature-docs/03-backend.md#i-realtime-channel).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|

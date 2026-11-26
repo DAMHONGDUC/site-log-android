@@ -32,7 +32,7 @@
 - **Goal:** a push carries only a destination; `sitelog://<route>/<id>` is parsed once and routed, even after a cold start; the app works fully with notifications denied.
 - **Demo — offline:** `adb shell am start -W -a android.intent.action.VIEW -d "sitelog://session/42" com.dd.sitelog` opens the session; denying notifications changes nothing else.
 - **Demo — signed in:** a verified upload sends an FCM message; tapping the notification opens the session.
-- **Spec:** [18](../../feature-docs/05-platform.md#f-push-notifications-and-deep-links), [03-backend §10](../../feature-docs/03-backend.md#j-push-registration).
+- **Spec:** [18](../../feature-docs/05-platform.md#f-push-notifications-and-deep-links), [03-backend §J](../../feature-docs/03-backend.md#j-push-registration).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|

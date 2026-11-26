@@ -70,7 +70,7 @@ app/…/presentation/checklists/ picker/ run/ done/ templateeditor/
 
 <dl><dd>
 
-- Four tables per [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables); one live result per `(runId, templateItemId)`.
+- Four tables per [03-backend §F.III](../../feature-docs/03-backend.md#iii-synced-tables); one live result per `(runId, templateItemId)`.
 
 </dd></dl>
 

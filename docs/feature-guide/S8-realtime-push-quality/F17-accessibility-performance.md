@@ -25,7 +25,7 @@
 - **Goal:** every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.
 - **Demo — offline:** TalkBack walk unlock → projects → capture → report.
 - **Demo — signed in:** the same walk with sync running; profiling scenarios on a release build.
-- **Spec:** [19](../../feature-docs/05-platform.md#g-performance-profiling), [compose rules §7](../../compose-rules.md#g-quality).
+- **Spec:** [19](../../feature-docs/05-platform.md#g-performance-profiling), [compose rules §G](../../compose-rules.md#g-quality).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|

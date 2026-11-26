@@ -74,7 +74,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 <dl><dd>
 
-- Fields per [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables); key `{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}`.
+- Fields per [03-backend §F.III](../../feature-docs/03-backend.md#iii-synced-tables); key `{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}`.
 
 </dd></dl>
 
