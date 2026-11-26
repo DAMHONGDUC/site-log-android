@@ -75,7 +75,7 @@ interface UploadStore {
 
 <dl><dd>
 
-- Same calls as iOS; the backend never touches bytes ([03-backend §7](03-backend.md#g-uploads)).
+- Same calls as iOS; the backend never touches bytes ([03-backend §G](03-backend.md#g-uploads)).
 
 | Step | Call | Returns |
 |---|---|---|
@@ -269,7 +269,7 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
                                                 → { results: [{ id, status: applied|superseded|rejected, serverRow? }], serverRev }
 ```
 
-- Server-assigned `rev` per user, gap-free and commit-ordered ([03-backend §6](03-backend.md#f-sync)).
+- Server-assigned `rev` per user, gap-free and commit-ordered ([03-backend §F](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only; everything else LWW on `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`; **`sessions.state` monotonic**.
 - Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days; an old cursor gets `{ resyncRequired: true }`.
 - The outbox is ordered by dependency (`projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*`), then by `clientUpdatedAt`.

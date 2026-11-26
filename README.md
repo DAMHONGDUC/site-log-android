@@ -38,7 +38,7 @@
 | [05-platform.md](docs/feature-docs/05-platform.md) | Dev setup · 09 Diagnostics · Testing · 17 CI/CD · 18 Push and deep links · 19 Profiling |
 | [06-navigation.md](docs/feature-docs/06-navigation.md) | Navigation map: root states, tabs, every route, sheets and dialogs, deep links |
 | [compose-rules.md](docs/compose-rules.md) | Compose rules: small composables, state, design tokens, strings |
-| Design | Shared with iOS: HTML pages and Figma links in [§6 Design](#f-design) |
+| Design | Shared with iOS: HTML pages and Figma links in [§F Design](#f-design) |
 
 - Docs rule: content sits indented under its title. After editing any `.md`, run `python3 tools/docs/indent-md.py`.
 
@@ -138,7 +138,7 @@ site-log-android/
 | Shared with iOS | Android only |
 |---|---|
 | Product, data model, feature numbers, sprint order | Gradle modules, Hilt, Room, WorkManager |
-| Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §10](docs/feature-docs/03-backend.md#j-push-registration)) | `platform: "android"` gets a data-only FCM message |
+| Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §J](docs/feature-docs/03-backend.md#j-push-registration)) | `platform: "android"` gets a data-only FCM message |
 | Firebase project (`sitelog-dev`, `sitelog-prod`) | An Android app in each Firebase project, SHA-1/SHA-256 fingerprints |
 | Design plan, mockups, Figma | Material 3 components, 48 dp touch targets |
 | Backend guides in site-log-be | Emulator reaches the Mac at `localhost` after `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` |
@@ -158,6 +158,6 @@ site-log-android/
 | 03 Android: 79 screens in Material 3 + 3 dark | [3-android.html](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/3-android.html) | [03 Android](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design?node-id=54-3) |
 | 05 System design: 28 components, Android beside iOS | [5-system-design.html](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/5-system-design.html) | Not imported yet |
 
-- Plan and screen inventory: [00-design-plan.md](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md); Figma sync status: [figma-sync](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/figma-sync/README.md); Material 3 mapping: [compose-rules §5](docs/compose-rules.md#e-design-system).
+- Plan and screen inventory: [00-design-plan.md](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md); Figma sync status: [figma-sync](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/figma-sync/README.md); Material 3 mapping: [compose-rules §E](docs/compose-rules.md#e-design-system).
 
 </dd></dl>

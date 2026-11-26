@@ -100,15 +100,15 @@ flowchart LR
 
 | Feature | Call | Section |
 |---|---|---|
-| F00 | `GET /health` | [§1](#a-where-it-lives) |
-| F02 Auth | `DELETE /account` | [§5](#e-auth-and-account) |
-| F04 Sync | `POST /sync/pull`, `POST /sync/push` | [§6](#f-sync) |
-| F06 Upload | `POST /uploads`, `POST /uploads/:id/complete`, `DELETE /uploads/:id`, `POST /media/urls` | [§7](#g-uploads) |
-| F07 Resumable upload | Multipart answer, `POST /uploads/:id/parts/refresh` | [§7](#g-uploads) |
-| F10 Reports | `GET /verify/:code` | [§8](#h-verify) |
-| F15 Realtime | `WS /ws` | [§9](#i-realtime-channel) |
-| F16 Push | `POST /devices`, `DELETE /devices/:token` | [§10](#j-push-registration) |
-| F03, F05, F08–F12 | Their tables ride on `/sync` | [§6.3](#iii-synced-tables) |
+| F00 | `GET /health` | [§A](#a-where-it-lives) |
+| F02 Auth | `DELETE /account` | [§E](#e-auth-and-account) |
+| F04 Sync | `POST /sync/pull`, `POST /sync/push` | [§F](#f-sync) |
+| F06 Upload | `POST /uploads`, `POST /uploads/:id/complete`, `DELETE /uploads/:id`, `POST /media/urls` | [§G](#g-uploads) |
+| F07 Resumable upload | Multipart answer, `POST /uploads/:id/parts/refresh` | [§G](#g-uploads) |
+| F10 Reports | `GET /verify/:code` | [§H](#h-verify) |
+| F15 Realtime | `WS /ws` | [§I](#i-realtime-channel) |
+| F16 Push | `POST /devices`, `DELETE /devices/:token` | [§J](#j-push-registration) |
+| F03, F05, F08–F12 | Their tables ride on `/sync` | [§F.III](#iii-synced-tables) |
 
 </dd></dl>
 
@@ -190,7 +190,7 @@ POST /sync/push { "mutations": [ { "table", "id", "op": "upsert" | "delete", "cl
 | `plan_sheets` | F11 | |
 | `checklist_templates`, `checklist_template_items`, `checklist_runs`, `checklist_results` | F12 | One live result per `(runId, templateItemId)` |
 
-- Exact fields: [site-log-be · 01-api §6.3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables). DTOs in `:data` `models/remote/` mirror them one to one.
+- Exact fields: [site-log-be · 01-api §F.III](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#iii-synced-tables). DTOs in `:data` `models/remote/` mirror them one to one.
 - Content types from Android: photos `image/jpeg` (`.jpg`), video `video/mp4` (`.mp4`), audio `audio/mp4` (`.m4a`); all already allowed by the key rules.
 
 </dd></dl>
@@ -270,7 +270,7 @@ GET /verify/K7M2QX9HTP      (no token)
 → { "code", "sha256", "byteSize", "receivedAt", "verifyState": "registered" | "verified" | "mismatch", "verified", "verifiedAt", "projectRef" }
 ```
 
-- App: print `projectRef` in the report header and the code under each photo ([01-field-work §12.5](01-field-work.md#v-verification-code)).
+- App: print `projectRef` in the report header and the code under each photo ([01-field-work §G.V](01-field-work.md#v-verification-code)).
 
 </dd></dl>
 
@@ -293,7 +293,7 @@ GET /verify/K7M2QX9HTP      (no token)
 
 <dl><dd>
 
-- Shared contract: both apps push through Firebase Cloud Messaging ([site-log-be · 01-api §10](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#j-devices), [B09](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/00-overview.md#ix-b09--firebase-cloud-messaging-for-push)); no Android-only server work.
+- Shared contract: both apps push through Firebase Cloud Messaging ([site-log-be · 01-api §J](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#j-devices), [B09](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/00-overview.md#ix-b09--firebase-cloud-messaging-for-push)); no Android-only server work.
 
 ```text
 POST /devices { "token": "<FCM registration token>", "platform": "android" }   → { "registered": true }
@@ -328,7 +328,7 @@ DELETE /devices/:token                                                       →
 
 <dl><dd>
 
-- Run the backend on the Mac: [site-log-be · local development](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-development.md) (`npm run dev:all`; §4 covers the emulator).
+- Run the backend on the Mac: [site-log-be · local development](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/local-development.md) (`npm run dev:all`; §D covers the emulator).
 - Debug builds allow cleartext HTTP only to `localhost` and (when used) the Mac's LAN address through `app/src/debug/res/xml/network_security_config.xml`; release builds allow none.
 - Emulator, or a phone over USB: `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000`, then `http://localhost:3000`.
 - A phone on the same Wi-Fi: `http://<mac-ip>:3000`, with the backend's `S3_ENDPOINT` set to `http://<mac-ip>:9000` so upload URLs point at the Mac.
@@ -339,7 +339,7 @@ DELETE /devices/:token                                                       →
 
 <dl><dd>
 
-- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md); calls: [site-log-be · 01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team).
+- One company, four roles (Admin · Manager · Inspector · Viewer), projects shared by their members. Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md); calls: [site-log-be · 01-api §M](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team).
 
 | Client rule | Detail |
 |---|---|

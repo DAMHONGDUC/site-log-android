@@ -147,8 +147,8 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 <dl><dd>
 
-- Same research as iOS (September 2026): [iOS §2 Market](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-docs/00-overview.md#2-market).
-- Android adds one fact: site crews often carry mid-range Android phones (Samsung A-series, Xiaomi, Oppo), so memory and battery budgets are set on a 4 GB device ([05 §19](05-platform.md#g-performance-profiling)).
+- Same research as iOS (September 2026): [iOS §C Market](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-docs/00-overview.md#2-market).
+- Android adds one fact: site crews often carry mid-range Android phones (Samsung A-series, Xiaomi, Oppo), so memory and battery budgets are set on a 4 GB device ([05 §G](05-platform.md#g-performance-profiling)).
 - OEM battery savers (Xiaomi, Oppo, Samsung) kill background work harder than stock Android; Diagnostics shows the fix per maker ([09](05-platform.md#c-diagnostics-and-observability)).
 
 </dd></dl>
@@ -560,12 +560,12 @@ sealed interface Outcome<out T, out E> {
 | Rule | Detail |
 |---|---|
 | Layers | Dependencies point inward; `:domain` imports no Android |
-| Dependencies | Only well-known, maintained libraries (Jetpack, Google, Square, JetBrains, Coil); add through `libs.versions.toml`; record the choice in [§9](#j-decisions) |
+| Dependencies | Only well-known, maintained libraries (Jetpack, Google, Square, JetBrains, Coil); add through `libs.versions.toml`; record the choice in [§J](#j-decisions) |
 | Constants | In `object <Area>Constants`; spacing via `DSSpacing`, typography via `DSTextStyle`, color via `DSColor` |
 | User-facing text | Only in `app/src/main/res/values/strings.xml` (+ `values-vi/`); fixed values (names, dates, ids, counts, file names) stay direct. Never in `:domain` or `:data` |
 | String keys | `snake_case`, named by UI role: `access_sign_in_title`; plurals in `<plurals>`; placeholders `%1$s`, never concatenation |
 | Logging | Every action logs with data, successes included: `"Upload failed — {captureId, part: 3/12, status: 503}"` |
-| Errors | Log the throwable; no `println`, no `Log.*` outside `AppLogger`; which layer catches: [§4.6](#vi-error-handling) |
+| Errors | Log the throwable; no `println`, no `Log.*` outside `AppLogger`; which layer catches: [§E.VI](#vi-error-handling) |
 | Startup | Each step guarded; Crashlytics first |
 | Compose size | Extract a composable when one exceeds ~50 lines; see [compose rules](../compose-rules.md) |
 | Screens | No business logic; view models orchestrate |
@@ -712,7 +712,7 @@ sealed interface Outcome<out T, out E> {
 <dl><dd>
 
 - **Decision:** the Android app uses the same [site-log-be](https://github.com/DAMHONGDUC/site-log-be) API, sync protocol and Firebase projects as iOS ([iOS D03](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-docs/00-overview.md#d03--node--postgresql-backend-hand-written-sync)). One account works on both platforms.
-- **Consequences:** a contract change is made in site-log-be first, then on both apps; push is shared too: both apps use FCM ([03 §10](03-backend.md#j-push-registration)).
+- **Consequences:** a contract change is made in site-log-be first, then on both apps; push is shared too: both apps use FCM ([03 §J](03-backend.md#j-push-registration)).
 
 </dd></dl>
 
