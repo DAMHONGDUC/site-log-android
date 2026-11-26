@@ -11,22 +11,22 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [0. Gradle project and entry point](#0-gradle-project-and-entry-point)
-4. [1. Modules, Hilt, AppClock, AppLogger, Outcome](#1-modules-hilt-appclock-applogger-outcome)
-5. [2. PR checks](#2-pr-checks)
-6. [3. CI guards](#3-ci-guards)
-7. [4. Design system](#4-design-system)
-8. [5. Backend — shared](#5-backend--shared)
-9. [6. Backend URL per build type](#6-backend-url-per-build-type)
-10. [7. Skeleton screens and navigation](#7-skeleton-screens-and-navigation)
-11. [User-facing text](#user-facing-text)
-12. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [0. Gradle project and entry point](#c-gradle-project-and-entry-point)
+4. [1. Modules, Hilt, AppClock, AppLogger, Outcome](#d-modules-hilt-appclock-applogger-outcome)
+5. [2. PR checks](#e-pr-checks)
+6. [3. CI guards](#f-ci-guards)
+7. [4. Design system](#g-design-system)
+8. [5. Backend — shared](#h-backend--shared)
+9. [6. Backend URL per build type](#i-backend-url-per-build-type)
+10. [7. Skeleton screens and navigation](#j-skeleton-screens-and-navigation)
+11. [User-facing text](#k-user-facing-text)
+12. [Feature done](#l-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -38,14 +38,14 @@
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [0](#0-gradle-project-and-entry-point) | Tooling | 8h | not start | Gradle project, version catalog, `build-logic`, Spotless, detekt, entry point |
-| [1](#1-modules-hilt-appclock-applogger-outcome) | Architecture | 6h | not start | Modules, Hilt, `AppClock`, `AppLogger`, `Outcome`, startup |
-| [2](#2-pr-checks) | CI | 4h | not start | GitHub Actions PR checks |
-| [3](#3-ci-guards) | CI | 4h | not start | No `println`, layer imports, secret scan, zero warnings |
-| [4](#4-design-system) | Design system | 6h | not start | Tokens, theme, gallery, hex test |
-| [5](#5-backend--shared) | Backend | 0h | not start | Shared site-log-be; check `/health` |
-| [6](#6-backend-url-per-build-type) | Config | 1h | not start | `API_BASE_URL`, debug cleartext to the Mac |
-| [7](#7-skeleton-screens-and-navigation) | UI | 12h | not start | Tabs, coordinators, skeleton screens, `FakeData`, dev menu |
+| [0](#c-gradle-project-and-entry-point) | Tooling | 8h | not start | Gradle project, version catalog, `build-logic`, Spotless, detekt, entry point |
+| [1](#d-modules-hilt-appclock-applogger-outcome) | Architecture | 6h | not start | Modules, Hilt, `AppClock`, `AppLogger`, `Outcome`, startup |
+| [2](#e-pr-checks) | CI | 4h | not start | GitHub Actions PR checks |
+| [3](#f-ci-guards) | CI | 4h | not start | No `println`, layer imports, secret scan, zero warnings |
+| [4](#g-design-system) | Design system | 6h | not start | Tokens, theme, gallery, hex test |
+| [5](#h-backend--shared) | Backend | 0h | not start | Shared site-log-be; check `/health` |
+| [6](#i-backend-url-per-build-type) | Config | 1h | not start | `API_BASE_URL`, debug cleartext to the Mac |
+| [7](#j-skeleton-screens-and-navigation) | UI | 12h | not start | Tabs, coordinators, skeleton screens, `FakeData`, dev menu |
 
 - Order: 0 → 1 first (every feature needs them); F01 can start after step 1; 2–7 any time in S0.
 
@@ -60,7 +60,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -90,11 +90,11 @@ site-log-android/
 
 </dd></dl>
 
-## 0. Gradle project and entry point
+## C. Gradle project and entry point
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -118,7 +118,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Start from the Android Studio template
+#### 2. Start from the Android Studio template
 
 <dl><dd>
 
@@ -134,7 +134,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 3. Build
 
 <dl><dd>
 
@@ -516,7 +516,7 @@ detekt {
 <b>File</b> · <b class="tag-new">New</b> · `config/detekt/detekt.yml`
 The detekt rules this project changes; everything else is detekt's default.
 
-<b>Explain</b> · Defaults clash with Compose and with the error rules: composables are `PascalCase`, repositories catch `Exception` on purpose ([00 §4.6](../../feature-docs/00-overview.md#46-error-handling)), tokens are numbers, previews look unused.
+<b>Explain</b> · Defaults clash with Compose and with the error rules: composables are `PascalCase`, repositories catch `Exception` on purpose ([00 §4.6](../../feature-docs/00-overview.md#vi-error-handling)), tokens are numbers, previews look unused.
 
 <details>
 <summary><b>Code</b></summary>
@@ -620,11 +620,11 @@ class MainActivity : FragmentActivity() {
 
 </dd></dl>
 
-## 1. Modules, Hilt, AppClock, AppLogger, Outcome
+## D. Modules, Hilt, AppClock, AppLogger, Outcome
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -652,11 +652,11 @@ flowchart TD
 ```
 
 - **Check:** `./gradlew assembleDebug` is clean; adding `implementation(project(":data"))` to `:domain` fails (`:domain` is JVM and `:data` is Android); the `DeviceClock` test passes.
-- **Why:** [A01](../../feature-docs/00-overview.md#a01--hilt-for-dependency-injection), [A09](../../feature-docs/00-overview.md#a09--layers-as-gradle-modules), [A21](../../feature-docs/00-overview.md#a21--own-outcome-type).
+- **Why:** [A01](../../feature-docs/00-overview.md#i-a01--hilt-for-dependency-injection), [A09](../../feature-docs/00-overview.md#ix-a09--layers-as-gradle-modules), [A21](../../feature-docs/00-overview.md#xxi-a21--own-outcome-type).
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1101,11 +1101,11 @@ class StartupSequenceTest {
 
 </dd></dl>
 
-## 2. PR checks
+## E. PR checks
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1124,7 +1124,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1192,11 +1192,11 @@ jobs:
 
 </dd></dl>
 
-## 3. CI guards
+## F. CI guards
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1213,7 +1213,7 @@ jobs:
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1243,7 +1243,7 @@ fi
 ---
 
 <b>File</b> · <b class="tag-new">New</b> · `tools/ci/check-imports.sh`
-Enforces the layer rules of [00 §4.2](../../feature-docs/00-overview.md#42-layers-and-dependency-rules) that modules alone cannot.
+Enforces the layer rules of [00 §4.2](../../feature-docs/00-overview.md#ii-layers-and-dependency-rules) that modules alone cannot.
 
 <details>
 <summary><b>Code</b></summary>
@@ -1282,11 +1282,11 @@ exit "$failed"
 
 </dd></dl>
 
-## 4. Design system
+## G. Design system
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1297,7 +1297,7 @@ exit "$failed"
 | `tokens/DSHex.kt` | `0xRRGGBB` → ARGB `Int` (tested) |
 | `tokens/DSColor.kt` | Light and dark palettes from iOS `docs/design/html/tokens.js` `COLOR_TOKENS` |
 | `tokens/DSSpacing.kt` | `spacing0` … `spacing52` in `dp` (same names as iOS) |
-| `tokens/DSTextStyle.kt` | The 11 text styles in `sp` ([compose rules §5](../../compose-rules.md#5-design-system)) |
+| `tokens/DSTextStyle.kt` | The 11 text styles in `sp` ([compose rules §5](../../compose-rules.md#e-design-system)) |
 | `theme/SiteLogTheme.kt` | Picks the palette, provides it, builds the Material `ColorScheme` and `Typography` |
 | `components/` | `DSButton`, `DSListRow`, `DSChip`, `DSEmptyState`, `DSSectionHeader`, `DSStatusMarker`, `DSTextField`, `DSConfirmDialog` (skeleton look; F18 finishes them) |
 | `gallery/DSGallery.kt` | Every token and component, previewed light and dark |
@@ -1312,7 +1312,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1627,11 +1627,11 @@ fun SiteLogTheme(
 
 </dd></dl>
 
-## 5. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1647,11 +1647,11 @@ fun SiteLogTheme(
 
 </dd></dl>
 
-## 6. Backend URL per build type
+## I. Backend URL per build type
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1667,7 +1667,7 @@ fun SiteLogTheme(
 
 </dd></dl>
 
-#### Steps
+#### 2. Steps
 
 <dl><dd>
 
@@ -1687,11 +1687,11 @@ fun SiteLogTheme(
 
 </dd></dl>
 
-## 7. Skeleton screens and navigation
+## J. Skeleton screens and navigation
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -1718,11 +1718,11 @@ flowchart LR
 ```
 
 - **Check:** every mockup screen opens from the tabs; back works per tab; switching tabs keeps each stack.
-- **Why:** [A17](../../feature-docs/00-overview.md#a17--navigation-3), [A19](../../feature-docs/00-overview.md#a19--feature-routes-and-a-coordinator-per-back-stack).
+- **Why:** [A17](../../feature-docs/00-overview.md#xvii-a17--navigation-3), [A19](../../feature-docs/00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack).
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1858,7 +1858,7 @@ fun EntryProviderScope<NavKey>.projectsEntries() {
 
 </dd></dl>
 
-#### Steps
+#### 3. Steps
 
 <dl><dd>
 
@@ -1872,7 +1872,7 @@ fun EntryProviderScope<NavKey>.projectsEntries() {
 
 </dd></dl>
 
-## User-facing text
+## K. User-facing text
 
 <dl><dd>
 
@@ -1895,7 +1895,7 @@ fun EntryProviderScope<NavKey>.projectsEntries() {
 
 </dd></dl>
 
-## Feature done
+## L. Feature done
 
 <dl><dd>
 

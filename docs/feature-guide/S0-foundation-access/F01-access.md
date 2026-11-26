@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S0](README.md) · 17h · mirrors the iOS access code (`AccessRepository`, `AccessRepositoryImpl`, `AccessLocalDataSource`) so both apps behave the same.
-- iOS twin: [iOS F01](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S0-foundation-access/F01-access.md). Text rules: [F00 § User-facing text](F00-foundation.md#user-facing-text).
+- iOS twin: [iOS F01](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S0-foundation-access/F01-access.md). Text rules: [F00 § User-facing text](F00-foundation.md#k-user-facing-text).
 
 </dd></dl>
 
@@ -11,32 +11,32 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Domain — access types and use cases](#1-domain--access-types-and-use-cases)
-4. [2. Fake data — access data sources in memory](#2-fake-data--access-data-sources-in-memory)
-5. [3. View models — wire the access screens](#3-view-models--wire-the-access-screens)
-6. [4. Local — DataStore, Keystore and BiometricPrompt](#4-local--datastore-keystore-and-biometricprompt)
-7. [Tests (after the feature works)](#tests-after-the-feature-works)
-8. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Domain — access types and use cases](#c-domain--access-types-and-use-cases)
+4. [2. Fake data — access data sources in memory](#d-fake-data--access-data-sources-in-memory)
+5. [3. View models — wire the access screens](#e-view-models--wire-the-access-screens)
+6. [4. Local — DataStore, Keystore and BiometricPrompt](#f-local--datastore-keystore-and-biometricprompt)
+7. [Tests (after the feature works)](#g-tests-after-the-feature-works)
+8. [Feature done](#h-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** A2 sign in (Continue offline), A1 biometric lock, A3 passcode, privacy (`FLAG_SECURE`), re-lock after *Lock after*, S4 app lock and S5 set passcode — on the real `AccessRepositoryImpl` from the start; data sources hold in-memory values first, DataStore + Keystore + `BiometricPrompt` in step 4.
 - **Demo:** first launch → Continue offline → tabs; lock on → fingerprint/face or passcode; back after *Lock after* → locked again.
-- **Spec:** [07.2 App lock](../../feature-docs/04-reporting-security.md#072-app-lock).
+- **Spec:** [07.2 App lock](../../feature-docs/04-reporting-security.md#ii-app-lock).
 - **Device only:** Contract, Backend and Sync are `—`.
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-domain--access-types-and-use-cases) | Domain | 1h | not start | `AccessSetting`, `PasscodeCheck`, `AccessError`, `AccessRepository`, use cases |
-| [2](#2-fake-data--access-data-sources-in-memory) | Fake data | 2h | not start | Real `AccessRepositoryImpl` over in-memory data sources, bindings, dev menu |
-| [3](#3-view-models--wire-the-access-screens) | View models | 6h | not start | `RootViewModel` + one view model per screen |
-| [4](#4-local--datastore-keystore-and-biometricprompt) | Local | 8h | not start | DataStore, Keystore secure store, `BiometricPrompt` |
+| [1](#c-domain--access-types-and-use-cases) | Domain | 1h | not start | `AccessSetting`, `PasscodeCheck`, `AccessError`, `AccessRepository`, use cases |
+| [2](#d-fake-data--access-data-sources-in-memory) | Fake data | 2h | not start | Real `AccessRepositoryImpl` over in-memory data sources, bindings, dev menu |
+| [3](#e-view-models--wire-the-access-screens) | View models | 6h | not start | `RootViewModel` + one view model per screen |
+| [4](#f-local--datastore-keystore-and-biometricprompt) | Local | 8h | not start | DataStore, Keystore secure store, `BiometricPrompt` |
 | — | Contract · Backend · Sync | — | — | Device only |
 
 ```mermaid
@@ -68,7 +68,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -100,11 +100,11 @@ app/src/debug/java/com/dd/sitelog/
 
 </dd></dl>
 
-## 1. Domain — access types and use cases
+## C. Domain — access types and use cases
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -128,7 +128,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -273,11 +273,11 @@ class CheckPasscodeUseCase(
 
 </dd></dl>
 
-## 2. Fake data — access data sources in memory
+## D. Fake data — access data sources in memory
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -307,7 +307,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -662,11 +662,11 @@ object UseCasesModule {
 
 </dd></dl>
 
-## 3. View models — wire the access screens
+## E. View models — wire the access screens
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -694,7 +694,7 @@ stateDiagram-v2
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -889,16 +889,16 @@ class PasscodeUnlockViewModel @Inject constructor(
 
 </dd></dl>
 
-## 4. Local — DataStore, Keystore and BiometricPrompt
+## F. Local — DataStore, Keystore and BiometricPrompt
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
 - **Goal:** the two data source `Impl`s keep their type and methods; inside they move to DataStore, a Keystore-sealed secure store and `BiometricPrompt`. Repository, use cases, view models and screens do not change.
-- **Spec:** [07.2](../../feature-docs/04-reporting-security.md#072-app-lock).
+- **Spec:** [07.2](../../feature-docs/04-reporting-security.md#ii-app-lock).
 
 | Action | File | Holds |
 |---|---|---|
@@ -926,7 +926,7 @@ flowchart LR
 
 </dd></dl>
 
-#### Build
+#### 2. Build
 
 <dl><dd>
 
@@ -1130,7 +1130,7 @@ class BiometricAuthenticator(
 
 </dd></dl>
 
-#### Steps
+#### 3. Steps
 
 <dl><dd>
 
@@ -1143,7 +1143,7 @@ class BiometricAuthenticator(
 
 </dd></dl>
 
-#### Done when
+#### 4. Done when
 
 <dl><dd>
 
@@ -1155,7 +1155,7 @@ class BiometricAuthenticator(
 
 </dd></dl>
 
-## Tests (after the feature works)
+## G. Tests (after the feature works)
 
 <dl><dd>
 
@@ -1182,7 +1182,7 @@ class BiometricAuthenticator(
 
 </dd></dl>
 
-## Feature done
+## H. Feature done
 
 <dl><dd>
 
