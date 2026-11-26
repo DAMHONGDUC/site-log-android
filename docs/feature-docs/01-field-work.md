@@ -14,21 +14,21 @@
 
 | Spec | Topic |
 |---|---|
-| [01](#01-projects-sessions-locations) | Projects, sessions, locations |
-| [02](#02-capture-pipeline) | Capture pipeline — CameraX, metadata and hashing, pre-record buffer |
-| [03](#03-issues-and-before-after-pairing) | Issues and before-after pairing |
-| [06](#06-devicelink-ble-measuring-tools) | DeviceLink BLE measuring tools |
-| [11](#11-floor-plans-and-issue-pins) | Floor plans and issue pins |
-| [12](#12-annotation-and-verifiable-stamps) | Annotation, stamps, dictation, trusted time, verification code |
-| [13](#13-checklist-templates) | Checklist templates |
+| [01](#b-projects-sessions-locations) | Projects, sessions, locations |
+| [02](#c-capture-pipeline) | Capture pipeline — CameraX, metadata and hashing, pre-record buffer |
+| [03](#d-issues-and-before-after-pairing) | Issues and before-after pairing |
+| [06](#e-devicelink-ble-measuring-tools) | DeviceLink BLE measuring tools |
+| [11](#f-floor-plans-and-issue-pins) | Floor plans and issue pins |
+| [12](#g-annotation-and-verifiable-stamps) | Annotation, stamps, dictation, trusted time, verification code |
+| [13](#h-checklist-templates) | Checklist templates |
 
-- [Beginner terms](#beginner-terms)
+- [Beginner terms](#a-beginner-terms)
 
 ---
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -40,7 +40,7 @@
 
 </dd></dl>
 
-## 01. Projects, sessions, locations
+## B. Projects, sessions, locations
 
 <dl><dd>
 
@@ -106,7 +106,7 @@ object LocationTemplateLimits {
 
 </dd></dl>
 
-## 02. Capture pipeline
+## C. Capture pipeline
 
 <dl><dd>
 
@@ -121,7 +121,7 @@ object LocationTemplateLimits {
 | GPS, `deviceModel`, `capturedAt`, `trustedTime`; SHA-256 on close | |
 | 30-second pre-record buffer | |
 
-### 02.1 Session and state
+### I. Session and state
 
 <dl><dd>
 
@@ -143,14 +143,14 @@ idle → binding → ready → capturingPhoto → ready
 
 </dd></dl>
 
-### 02.2 Metadata and hashing
+### II. Metadata and hashing
 
 <dl><dd>
 
 | Field | Source | When unavailable |
 |---|---|---|
 | `capturedAt` | `Instant.now()` at `onImageSaved` | Always present |
-| `trustedTime` | Wall clock + `SystemClock.elapsedRealtimeNanos()` + cached server offset ([12.4](#124-trusted-time)) | Degrades to `DEVICE_ONLY` |
+| `trustedTime` | Wall clock + `SystemClock.elapsedRealtimeNanos()` + cached server offset ([12.4](#iv-trusted-time)) | Degrades to `DEVICE_ONLY` |
 | GPS + accuracy | `FusedLocationProviderClient.getCurrentLocation(PRIORITY_BALANCED_POWER_ACCURACY)` | `null`; a fix older than `LOCATION_STALE_AFTER` is `null`, never wrong |
 | `deviceModel` | `Build.MANUFACTURER + " " + Build.MODEL` | Always present |
 | `sha256` | Streamed from the closed file | Always present |
@@ -179,7 +179,7 @@ fun sha256(file: File): String {
 
 </dd></dl>
 
-### 02.3 Pre-record buffer
+### III. Pre-record buffer
 
 <dl><dd>
 
@@ -235,7 +235,7 @@ object HashConstants {
 
 </dd></dl>
 
-## 03. Issues and before-after pairing
+## D. Issues and before-after pairing
 
 <dl><dd>
 
@@ -251,7 +251,7 @@ object HashConstants {
 | Carry-over of open issues; pairing and closure by verification photo | |
 | Phrase library, on-device dictation, voice notes | |
 
-### 03.1 Flows
+### I. Flows
 
 <dl><dd>
 
@@ -275,7 +275,7 @@ Close:   new Issue (status VERIFIED, verification photo); old.resolvedByIssueId 
 
 </dd></dl>
 
-### 03.2 Design
+### II. Design
 
 <dl><dd>
 
@@ -323,7 +323,7 @@ object IssueDefaults {
 
 </dd></dl>
 
-## 06. DeviceLink BLE measuring tools
+## E. DeviceLink BLE measuring tools
 
 <dl><dd>
 
@@ -394,7 +394,7 @@ object DeviceLinkConstants {
 
 </dd></dl>
 
-## 11. Floor plans and issue pins
+## F. Floor plans and issue pins
 
 <dl><dd>
 
@@ -465,7 +465,7 @@ object PlanConstants {
 
 </dd></dl>
 
-## 12. Annotation and verifiable stamps
+## G. Annotation and verifiable stamps
 
 <dl><dd>
 
@@ -473,7 +473,7 @@ object PlanConstants {
 
 **Rule:** the original file is never touched; markup is a separate layer; stamps are a derived copy.
 
-### 12.1 Annotation layer
+### I. Annotation layer
 
 <dl><dd>
 
@@ -497,7 +497,7 @@ sealed interface AnnotationShape {
 
 </dd></dl>
 
-### 12.2 Stamped derivatives
+### II. Stamped derivatives
 
 <dl><dd>
 
@@ -507,7 +507,7 @@ sealed interface AnnotationShape {
 
 </dd></dl>
 
-### 12.3 Dictation and voice notes
+### III. Dictation and voice notes
 
 <dl><dd>
 
@@ -518,7 +518,7 @@ sealed interface AnnotationShape {
 
 </dd></dl>
 
-### 12.4 Trusted time
+### IV. Trusted time
 
 <dl><dd>
 
@@ -544,11 +544,11 @@ data class TrustedTimestamp(
 
 </dd></dl>
 
-### 12.5 Verification code
+### V. Verification code
 
 <dl><dd>
 
-- On upload completion the backend records the hash and returns a short code; printed under each image; resolvable at `GET /verify/:code` ([03-backend §8](03-backend.md#8-verify)).
+- On upload completion the backend records the hash and returns a short code; printed under each image; resolvable at `GET /verify/:code` ([03-backend §8](03-backend.md#h-verify)).
 
 | State | Meaning | Report wording |
 |---|---|---|
@@ -590,7 +590,7 @@ object TrustedTimeConstants {
 
 </dd></dl>
 
-## 13. Checklist templates
+## H. Checklist templates
 
 <dl><dd>
 
@@ -608,7 +608,7 @@ object TrustedTimeConstants {
 | `checklist_results` | `id`, `runId`, `templateItemId`, `outcome`, `note`, `issueId?`, `answeredAt?`; unique `(runId, templateItemId)` |
 
 - A run stores its own results; editing a template never rewrites completed runs.
-- Flow: pick a template (recent first) → one row per item `[✓ Pass] [✕ Fail] [– N/A]` (segmented buttons) → fail opens the camera if required and prefills the issue sheet ([03](#03-issues-and-before-after-pairing)) → top bar progress "14/22"; finish at 100% answered. Runs are resumable.
+- Flow: pick a template (recent first) → one row per item `[✓ Pass] [✕ Fail] [– N/A]` (segmented buttons) → fail opens the camera if required and prefills the issue sheet ([03](#d-issues-and-before-after-pairing)) → top bar progress "14/22"; finish at 100% answered. Runs are resumable.
 - Built-ins (handover: living room, bedroom, bathroom, kitchen, balcony; electrical; plumbing; structural) are editable and duplicable, not deletable; edits fork a copy. Templates export/import as JSON (same format as iOS).
 - The PDF gets a per-location table that shows what **passed** too.
 

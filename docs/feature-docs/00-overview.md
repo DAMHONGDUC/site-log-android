@@ -14,20 +14,20 @@
 
 <dl><dd>
 
-1. [Product](#1-product) — positioning, core rule, stack, non-goals
-2. [Market](#2-market)
-3. [Data model](#3-data-model)
-4. [Architecture](#4-architecture) — layout, modules, MVVM, Hilt, startup, errors
-5. [Data flows](#5-data-flows)
-6. [Infrastructure](#6-infrastructure)
-7. [Conventions](#7-conventions)
-8. [Feature specs](#8-feature-specs)
-9. [Decisions](#9-decisions) — A01–A22
-10. [Beginner glossary](#beginner-glossary)
+1. [Product](#b-product) — positioning, core rule, stack, non-goals
+2. [Market](#c-market)
+3. [Data model](#d-data-model)
+4. [Architecture](#e-architecture) — layout, modules, MVVM, Hilt, startup, errors
+5. [Data flows](#f-data-flows)
+6. [Infrastructure](#g-infrastructure)
+7. [Conventions](#h-conventions)
+8. [Feature specs](#i-feature-specs)
+9. [Decisions](#j-decisions) — A01–A22
+10. [Beginner glossary](#a-beginner-glossary)
 
 </dd></dl>
 
-## Beginner glossary
+## A. Beginner glossary
 
 <dl><dd>
 
@@ -49,7 +49,7 @@
 
 </dd></dl>
 
-## 1. Product
+## B. Product
 
 <dl><dd>
 
@@ -64,7 +64,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 → reach WiFi, background upload → export signed PDF report
 ```
 
-### 1.1 Positioning and constraints
+### I. Positioning and constraints
 
 <dl><dd>
 
@@ -81,7 +81,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-### 1.2 Core rule
+### II. Core rule
 
 <dl><dd>
 
@@ -91,33 +91,33 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-### 1.3 Stack
+### III. Stack
 
 <dl><dd>
 
 | Area | Choice |
 |---|---|
-| UI | Jetpack Compose (BOM 2026.09), Material 3; `minSdk` 29, `targetSdk` 36, `compileSdk` 37 ([A22](#a22--minimum-sdk-29)) |
+| UI | Jetpack Compose (BOM 2026.09), Material 3; `minSdk` 29, `targetSdk` 36, `compileSdk` 37 ([A22](#xxii-a22--minimum-sdk-29)) |
 | Language | Kotlin 2.4, code targets Java 21; coroutines + Flow; AGP 9 with built-in Kotlin, Gradle 9.6 (its daemon runs on JDK 25) |
-| Architecture | Clean Architecture (Presentation · Domain · Data), MVVM; `:domain`, `:data`, `:platformkit`, `:core`, `:designsystem` are Gradle modules, Presentation lives in `:app` ([A09](#a09--layers-as-gradle-modules)) |
-| Dependency injection | [Hilt](https://dagger.dev/hilt/) ([A01](#a01--hilt-for-dependency-injection)) |
-| Navigation | [Navigation 3](https://developer.android.com/guide/navigation/navigation-3) (`androidx.navigation3`) ([A17](#a17--navigation-3)) |
-| Local store | Room with KSP, exported schemas ([A10](#a10--room-for-the-local-store)) |
+| Architecture | Clean Architecture (Presentation · Domain · Data), MVVM; `:domain`, `:data`, `:platformkit`, `:core`, `:designsystem` are Gradle modules, Presentation lives in `:app` ([A09](#ix-a09--layers-as-gradle-modules)) |
+| Dependency injection | [Hilt](https://dagger.dev/hilt/) ([A01](#i-a01--hilt-for-dependency-injection)) |
+| Navigation | [Navigation 3](https://developer.android.com/guide/navigation/navigation-3) (`androidx.navigation3`) ([A17](#xvii-a17--navigation-3)) |
+| Local store | Room with KSP, exported schemas ([A10](#x-a10--room-for-the-local-store)) |
 | Settings | DataStore Preferences |
 | Secrets | Android Keystore (AES-GCM key, HMAC key) |
 | Media | CameraX (`camera-core`, `camera-video`, `camera-view`), `MediaRecorder` for audio, Media3 Transformer to join pre-record segments |
 | Plans | `PdfRenderer` + `BitmapRegionDecoder`, Compose tiles |
 | Crypto | `MessageDigest`, `Mac`, `SecretKeyFactory` (PBKDF2), Keystore |
 | External devices | `android.bluetooth.le` (BLE central; GATT server for the mock) |
-| Transport | Hand-written WorkManager + OkHttp engine ([A02](#a02--hand-written-upload-engine)) |
+| Transport | Hand-written WorkManager + OkHttp engine ([A02](#ii-a02--hand-written-upload-engine)) |
 | Object storage | Amazon S3, multipart + presigned URLs (same backend) |
-| Realtime | OkHttp `WebSocket` ([A04](#a04--websocket-realtime-channel)) |
-| Remote images | [Coil](https://coil-kt.github.io/coil/) 3 ([A05](#a05--coil-for-remote-images)) |
-| Auth / crash / push | Firebase Android BoM: Auth, Crashlytics, Cloud Messaging — **no Firestore** ([A07](#a07--firebase-crashlytics)) |
+| Realtime | OkHttp `WebSocket` ([A04](#iv-a04--websocket-realtime-channel)) |
+| Remote images | [Coil](https://coil-kt.github.io/coil/) 3 ([A05](#v-a05--coil-for-remote-images)) |
+| Auth / crash / push | Firebase Android BoM: Auth, Crashlytics, Cloud Messaging — **no Firestore** ([A07](#vii-a07--firebase-crashlytics)) |
 | Sign-in | Credential Manager (Google), Firebase `OAuthProvider("apple.com")` (Apple), email |
 | Location | Fused Location Provider (`play-services-location`) |
 | JSON | kotlinx.serialization |
-| Tests | JUnit 4, kotlinx-coroutines-test, Turbine, Truth, Robolectric, Room `MigrationTestHelper`, Compose UI test; Roborazzi optional, last (F18) ([A06](#a06--test-libraries)) |
+| Tests | JUnit 4, kotlinx-coroutines-test, Turbine, Truth, Robolectric, Room `MigrationTestHelper`, Compose UI test; Roborazzi optional, last (F18) ([A06](#vi-a06--test-libraries)) |
 | Tooling | Gradle Kotlin DSL, version catalog, convention plugins, detekt 1.23, ktlint 1.8 (`android_studio` style) via Spotless, Android Lint, Fastlane `supply`, GitHub Actions |
 | Dev only | Compose Live Edit, `@Preview`, LeakCanary (debug) |
 | Backend | Shared with iOS: [site-log-be](https://github.com/DAMHONGDUC/site-log-be) — Node 24 + Fastify, PostgreSQL 16 on AWS ([03 API](03-backend.md)) |
@@ -126,7 +126,7 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-### 1.4 Non-goals
+### IV. Non-goals
 
 <dl><dd>
 
@@ -143,21 +143,21 @@ Create project → start session → walk floors/rooms, capture + log issues
 
 </dd></dl>
 
-## 2. Market
+## C. Market
 
 <dl><dd>
 
 - Same research as iOS (September 2026): [iOS §2 Market](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-docs/00-overview.md#2-market).
-- Android adds one fact: site crews often carry mid-range Android phones (Samsung A-series, Xiaomi, Oppo), so memory and battery budgets are set on a 4 GB device ([05 §19](05-platform.md#19-performance-profiling)).
-- OEM battery savers (Xiaomi, Oppo, Samsung) kill background work harder than stock Android; Diagnostics shows the fix per maker ([09](05-platform.md#09-diagnostics-and-observability)).
+- Android adds one fact: site crews often carry mid-range Android phones (Samsung A-series, Xiaomi, Oppo), so memory and battery budgets are set on a 4 GB device ([05 §19](05-platform.md#g-performance-profiling)).
+- OEM battery savers (Xiaomi, Oppo, Samsung) kill background work harder than stock Android; Diagnostics shows the fix per maker ([09](05-platform.md#c-diagnostics-and-observability)).
 
 </dd></dl>
 
-## 3. Data model
+## D. Data model
 
 <dl><dd>
 
-### 3.1 Hierarchy
+### I. Hierarchy
 
 <dl><dd>
 
@@ -177,7 +177,7 @@ Project
 
 </dd></dl>
 
-### 3.2 Entities
+### II. Entities
 
 <dl><dd>
 
@@ -196,17 +196,17 @@ Project
 
 </dd></dl>
 
-### 3.3 UploadState
+### III. UploadState
 
 <dl><dd>
 
 - `PENDING → UPLOADING → SYNCED`; `FAILED` reachable from `UPLOADING`.
 - `FAILED` is not terminal and never deletes local files.
-- Full job state machine: [04](02-upload-sync.md#04-upload-engine).
+- Full job state machine: [04](02-upload-sync.md#b-upload-engine).
 
 </dd></dl>
 
-### 3.4 Schema versioning
+### IV. Schema versioning
 
 <dl><dd>
 
@@ -219,7 +219,7 @@ Project
 
 </dd></dl>
 
-## 4. Architecture
+## E. Architecture
 
 <dl><dd>
 
@@ -244,7 +244,7 @@ flowchart LR
     I --> C
 ```
 
-### 4.1 Repo layout
+### I. Repo layout
 
 <dl><dd>
 
@@ -294,11 +294,11 @@ site-log-android/
 ```
 
 - Kotlin source folders follow the package: `com.dd.sitelog.<module>.<folder>`.
-- Why modules: [A09](#a09--layers-as-gradle-modules); data sources vs PlatformKit: [A11](#a11--data-sources-in-data-platformkit-for-system-services).
+- Why modules: [A09](#ix-a09--layers-as-gradle-modules); data sources vs PlatformKit: [A11](#xi-a11--data-sources-in-data-platformkit-for-system-services).
 
 </dd></dl>
 
-### 4.2 Layers and dependency rules
+### II. Layers and dependency rules
 
 <dl><dd>
 
@@ -325,13 +325,13 @@ site-log-android/
 | Each data source and each PlatformKit folder ships an interface next to its real class; repositories hold the interface | Review |
 | Data sources and PlatformKit take configuration (base URL, bucket) through the constructor; never read `BuildConfig` | Review |
 | Data sources never use repositories or each other; a store may implement a PlatformKit interface (`UploadStoreImpl` → `uploadkit.UploadStore`) | Review |
-| PlatformKit is a library ([A16](#a16--platformkit-is-a-library-not-a-ring)): no Domain or Data types, no business rules | CI + review |
+| PlatformKit is a library ([A16](#xvi-a16--platformkit-is-a-library-not-a-ring)): no Domain or Data types, no business rules | CI + review |
 | `uploadkit` and `realtime` use nothing from the rest of the app, and not each other | Review |
 | Types other modules use are `public` (Kotlin default); everything else `internal` | Compiler + detekt |
 
 </dd></dl>
 
-### 4.3 MVVM, use cases, repositories
+### III. MVVM, use cases, repositories
 
 <dl><dd>
 
@@ -341,18 +341,18 @@ site-log-android/
 | ViewModel | `@HiltViewModel class … @Inject constructor(use cases)`; exposes `StateFlow<<Name>State>`; work in `viewModelScope` |
 | State | `sealed interface <Name>State` (`Loading`, `Loaded(rows)`, `Failed(messageRes)`) or one `data class` with an enum status |
 | Row | `data class LocationRow(...)`, `IssueSnapshot`; never an entity or a Room model |
-| Route | `@Serializable sealed interface <Feature>Route : NavKey`, cases carry ids only; `<feature>Entries()` turns a route into its screen ([A19](#a19--feature-routes-and-a-coordinator-per-back-stack)) |
+| Route | `@Serializable sealed interface <Feature>Route : NavKey`, cases carry ids only; `<feature>Entries()` turns a route into its screen ([A19](#xix-a19--feature-routes-and-a-coordinator-per-back-stack)) |
 | Coordinator | `NavigationCoordinator`, one per back stack (`CoordinatedStack`); screens call `coordinator.push(route)`; dialogs and bottom sheets stay local state |
 | Use case | One per user action, a class with one `suspend operator fun invoke`, one file each in `:domain` `usecases/<feature>/`; depends on repository interfaces only |
 | Repository | One per aggregate: `ProjectRepository`, `CaptureRepository`, `IssueRepository`, … |
 
 </dd></dl>
 
-### 4.4 Composition root (Hilt)
+### IV. Composition root (Hilt)
 
 <dl><dd>
 
-- All bindings live in `:app` `di/`, one `@Module @InstallIn(SingletonComponent::class)` file per layer ([A20](#a20--di-modules-split-by-layer)):
+- All bindings live in `:app` `di/`, one `@Module @InstallIn(SingletonComponent::class)` file per layer ([A20](#xx-a20--di-modules-split-by-layer)):
 
 | File | Provides |
 |---|---|
@@ -410,14 +410,14 @@ fun SplashScreen(viewModel: SplashViewModel = hiltViewModel()) {
 | Rule | Detail |
 |---|---|
 | Scope | PlatformKit services, databases, stateful services `@Singleton`; use cases unscoped |
-| Resolution | View models take use cases through the constructor ([A14](#a14--view-models-take-use-cases-through-the-constructor)); route ids arrive through `@AssistedInject` |
+| Resolution | View models take use cases through the constructor ([A14](#xiv-a14--view-models-take-use-cases-through-the-constructor)); route ids arrive through `@AssistedInject` |
 | Previews | `<Name>Content` previews take a hand-built state; no Hilt in previews |
 | Tests | View models: built directly on test doubles, no Hilt; bindings: `@HiltAndroidTest` + `@TestInstallIn` only where a wiring test needs it |
 | Injected seams | Repositories, `AppClock`, `UploadStore`, `UploadTransport`, `CaptureSessionControlling`, `kotlin.random.Random`, `CoroutineDispatcher` |
 
 </dd></dl>
 
-### 4.5 Startup sequence
+### V. Startup sequence
 
 <dl><dd>
 
@@ -437,7 +437,7 @@ fun SplashScreen(viewModel: SplashViewModel = hiltViewModel()) {
 
 </dd></dl>
 
-### 4.6 Error handling
+### VI. Error handling
 
 <dl><dd>
 
@@ -456,7 +456,7 @@ sealed interface Outcome<out T, out E> {
 }
 ```
 
-- Own type, not `kotlin.Result` (its failure is always a `Throwable`) and not Arrow ([A21](#a21--own-outcome-type)).
+- Own type, not `kotlin.Result` (its failure is always a `Throwable`) and not Arrow ([A21](#xxi-a21--own-outcome-type)).
   - Interface: `suspend fun loadAccessSetting(): Outcome<AccessSetting, AccessError>`.
   - Domain errors: one `sealed interface <Feature>Error` per feature in `entities/<feature>/`.
   - Exceptions stop at the repository impl; Domain and Presentation never `try`.
@@ -469,11 +469,11 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-## 5. Data flows
+## F. Data flows
 
 <dl><dd>
 
-### 5.1 Capture → stored evidence
+### I. Capture → stored evidence
 
 <dl><dd>
 
@@ -490,7 +490,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### 5.2 Concurrency map
+### II. Concurrency map
 
 <dl><dd>
 
@@ -511,11 +511,11 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-## 6. Infrastructure
+## G. Infrastructure
 
 <dl><dd>
 
-### 6.1 Filesystem
+### I. Filesystem
 
 <dl><dd>
 
@@ -529,13 +529,13 @@ sealed interface Outcome<out T, out E> {
 | `filesDir/datastore/secrets.preferences_pb` | DataStore, values sealed with a Keystore AES-GCM key | Secrets |
 
 - File-based encryption keeps internal storage unreadable until the first unlock after boot; after that files stay readable while locked, which background upload needs (iOS `.completeUnlessOpen` equivalent).
-- No part temp files: OkHttp streams each part straight from the original file ([04.3](02-upload-sync.md#043-android-background-constraints)).
+- No part temp files: OkHttp streams each part straight from the original file ([04.3](02-upload-sync.md#iii-android-background-constraints)).
 - `res/xml/data_extraction_rules.xml` excludes `media/`, `plans/`, `derived/`, `datastore/` and the database from cloud backup and device transfer. S3 holds the remote copy.
 - The DB stores paths relative to `filesDir`.
 
 </dd></dl>
 
-### 6.2 Configuration
+### II. Configuration
 
 <dl><dd>
 
@@ -553,24 +553,24 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-## 7. Conventions
+## H. Conventions
 
 <dl><dd>
 
 | Rule | Detail |
 |---|---|
 | Layers | Dependencies point inward; `:domain` imports no Android |
-| Dependencies | Only well-known, maintained libraries (Jetpack, Google, Square, JetBrains, Coil); add through `libs.versions.toml`; record the choice in [§9](#9-decisions) |
+| Dependencies | Only well-known, maintained libraries (Jetpack, Google, Square, JetBrains, Coil); add through `libs.versions.toml`; record the choice in [§9](#j-decisions) |
 | Constants | In `object <Area>Constants`; spacing via `DSSpacing`, typography via `DSTextStyle`, color via `DSColor` |
 | User-facing text | Only in `app/src/main/res/values/strings.xml` (+ `values-vi/`); fixed values (names, dates, ids, counts, file names) stay direct. Never in `:domain` or `:data` |
 | String keys | `snake_case`, named by UI role: `access_sign_in_title`; plurals in `<plurals>`; placeholders `%1$s`, never concatenation |
 | Logging | Every action logs with data, successes included: `"Upload failed — {captureId, part: 3/12, status: 503}"` |
-| Errors | Log the throwable; no `println`, no `Log.*` outside `AppLogger`; which layer catches: [§4.6](#46-error-handling) |
+| Errors | Log the throwable; no `println`, no `Log.*` outside `AppLogger`; which layer catches: [§4.6](#vi-error-handling) |
 | Startup | Each step guarded; Crashlytics first |
 | Compose size | Extract a composable when one exceeds ~50 lines; see [compose rules](../compose-rules.md) |
 | Screens | No business logic; view models orchestrate |
 | Style | Explicit types on public API, `val` by default, no `!!` |
-| Format | ktlint `android_studio` style via Spotless, max line 100; wrapped calls put one argument per line with a trailing comma; `class X @Inject constructor(` and explicit `return` kept ([F00 step 0](../feature-guide/S0-foundation-access/F00-foundation.md#0-gradle-project-and-entry-point)) |
+| Format | ktlint `android_studio` style via Spotless, max line 100; wrapped calls put one argument per line with a trailing comma; `class X @Inject constructor(` and explicit `return` kept ([F00 step 0](../feature-guide/S0-foundation-access/F00-foundation.md#c-gradle-project-and-entry-point)) |
 
 | Kind | Pattern | Example |
 |---|---|---|
@@ -601,7 +601,7 @@ sealed interface Outcome<out T, out E> {
 
 **Adding a feature**
 
-- Steps and sprint order: [feature-guide/README.md](../feature-guide/README.md#how-every-feature-runs).
+- Steps and sprint order: [feature-guide/README.md](../feature-guide/README.md#b-how-every-feature-runs).
 
 1. Contract: `@Serializable` DTOs that match the backend tables and endpoints.
 2. Domain: sync-ready entities (`UUID` id, `updatedAt`, `deletedAt`, `syncState`), repository interface, use cases.
@@ -614,7 +614,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-## 8. Feature specs
+## I. Feature specs
 
 <dl><dd>
 
@@ -629,7 +629,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-## 9. Decisions
+## J. Decisions
 
 <dl><dd>
 
@@ -638,34 +638,34 @@ sealed interface Outcome<out T, out E> {
 
 | # | Decision | iOS twin |
 |---|---|---|
-| [A01](#a01--hilt-for-dependency-injection) | Hilt for dependency injection | D01 |
-| [A02](#a02--hand-written-upload-engine) | Hand-written upload engine on WorkManager + OkHttp | D02 |
-| [A03](#a03--shared-backend) | Shared Node + PostgreSQL backend, hand-written sync | D03 |
-| [A04](#a04--websocket-realtime-channel) | OkHttp WebSocket realtime channel | D04 |
-| [A05](#a05--coil-for-remote-images) | Coil for remote images | D05 |
-| [A06](#a06--test-libraries) | JUnit 4 + coroutines-test + Turbine + Truth + Robolectric; snapshots optional, last | D06 |
-| [A07](#a07--firebase-crashlytics) | Firebase Crashlytics | D07 |
-| [A08](#a08--gradle-owns-the-build) | Gradle version catalog + convention plugins own the build | D08 |
-| [A09](#a09--layers-as-gradle-modules) | Layers as Gradle modules | D09 |
-| [A10](#a10--room-for-the-local-store) | Room for the local store | — |
-| [A11](#a11--data-sources-in-data-platformkit-for-system-services) | Data sources in `:data`, PlatformKit for system services | D11 |
-| [A12](#a12--mvvm-with-viewmodel-and-stateflow) | MVVM with `ViewModel` and `StateFlow` | D12 |
-| [A13](#a13--presentation-stays-in-app) | Presentation stays in `:app` | D13 |
-| [A14](#a14--view-models-take-use-cases-through-the-constructor) | View models take use cases through the constructor | D14 |
-| [A15](#a15--use-cases-return-entities) | Use cases return entities | D15 |
-| [A16](#a16--platformkit-is-a-library-not-a-ring) | PlatformKit is a library, not a ring | D16 |
-| [A17](#a17--navigation-3) | Navigation 3 | — |
-| [A18](#a18--dev-menu-data-through-use-cases) | Dev menu data through use cases, debug source set | D18 |
-| [A19](#a19--feature-routes-and-a-coordinator-per-back-stack) | Feature routes and a coordinator per back stack | D19 |
-| [A20](#a20--di-modules-split-by-layer) | DI modules split by layer | D20 |
-| [A21](#a21--own-outcome-type) | Own `Outcome` type | — |
-| [A22](#a22--minimum-sdk-29) | Minimum SDK 29 | — |
+| [A01](#i-a01--hilt-for-dependency-injection) | Hilt for dependency injection | D01 |
+| [A02](#ii-a02--hand-written-upload-engine) | Hand-written upload engine on WorkManager + OkHttp | D02 |
+| [A03](#iii-a03--shared-backend) | Shared Node + PostgreSQL backend, hand-written sync | D03 |
+| [A04](#iv-a04--websocket-realtime-channel) | OkHttp WebSocket realtime channel | D04 |
+| [A05](#v-a05--coil-for-remote-images) | Coil for remote images | D05 |
+| [A06](#vi-a06--test-libraries) | JUnit 4 + coroutines-test + Turbine + Truth + Robolectric; snapshots optional, last | D06 |
+| [A07](#vii-a07--firebase-crashlytics) | Firebase Crashlytics | D07 |
+| [A08](#viii-a08--gradle-owns-the-build) | Gradle version catalog + convention plugins own the build | D08 |
+| [A09](#ix-a09--layers-as-gradle-modules) | Layers as Gradle modules | D09 |
+| [A10](#x-a10--room-for-the-local-store) | Room for the local store | — |
+| [A11](#xi-a11--data-sources-in-data-platformkit-for-system-services) | Data sources in `:data`, PlatformKit for system services | D11 |
+| [A12](#xii-a12--mvvm-with-viewmodel-and-stateflow) | MVVM with `ViewModel` and `StateFlow` | D12 |
+| [A13](#xiii-a13--presentation-stays-in-app) | Presentation stays in `:app` | D13 |
+| [A14](#xiv-a14--view-models-take-use-cases-through-the-constructor) | View models take use cases through the constructor | D14 |
+| [A15](#xv-a15--use-cases-return-entities) | Use cases return entities | D15 |
+| [A16](#xvi-a16--platformkit-is-a-library-not-a-ring) | PlatformKit is a library, not a ring | D16 |
+| [A17](#xvii-a17--navigation-3) | Navigation 3 | — |
+| [A18](#xviii-a18--dev-menu-data-through-use-cases) | Dev menu data through use cases, debug source set | D18 |
+| [A19](#xix-a19--feature-routes-and-a-coordinator-per-back-stack) | Feature routes and a coordinator per back stack | D19 |
+| [A20](#xx-a20--di-modules-split-by-layer) | DI modules split by layer | D20 |
+| [A21](#xxi-a21--own-outcome-type) | Own `Outcome` type | — |
+| [A22](#xxii-a22--minimum-sdk-29) | Minimum SDK 29 | — |
 
 - All accepted 2026-11-13. New decision: copy a section, keep its four parts, add a row above.
 
 ---
 
-### A01 — Hilt for dependency injection
+### I. A01 — Hilt for dependency injection
 
 <dl><dd>
 
@@ -685,11 +685,11 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A02 — Hand-written upload engine
+### II. A02 — Hand-written upload engine
 
 <dl><dd>
 
-- Spec: [04](02-upload-sync.md#04-upload-engine)
+- Spec: [04](02-upload-sync.md#b-upload-engine)
 - **Context:** 150–250 files and several GB must reach S3 through network loss, Doze, process death, reboot and URL expiry. Android has no background `URLSession`: a transfer dies with the process.
 - **Decision:** `uploadkit` in `:platformkit`, in-house: a `CoroutineWorker` scheduled by WorkManager (unique work, constraints, backoff, survives reboot) runs `UploadCoordinator`; OkHttp streams parts straight from the file; a long run is promoted to a foreground service of type `dataSync` with a progress notification. Own store interface, pure state machine, S3 multipart with per-part resume, jittered backoff, launch reconciliation.
 
@@ -707,20 +707,20 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A03 — Shared backend
+### III. A03 — Shared backend
 
 <dl><dd>
 
 - **Decision:** the Android app uses the same [site-log-be](https://github.com/DAMHONGDUC/site-log-be) API, sync protocol and Firebase projects as iOS ([iOS D03](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-docs/00-overview.md#d03--node--postgresql-backend-hand-written-sync)). One account works on both platforms.
-- **Consequences:** a contract change is made in site-log-be first, then on both apps; push is shared too: both apps use FCM ([03 §10](03-backend.md#10-push-registration)).
+- **Consequences:** a contract change is made in site-log-be first, then on both apps; push is shared too: both apps use FCM ([03 §10](03-backend.md#j-push-registration)).
 
 </dd></dl>
 
-### A04 — WebSocket realtime channel
+### IV. A04 — WebSocket realtime channel
 
 <dl><dd>
 
-- Spec: [10](02-upload-sync.md#10-realtime-progress-channel)
+- Spec: [10](02-upload-sync.md#d-realtime-progress-channel)
 - **Decision:** observation-only channel on OkHttp `WebSocket` in `platformkit/realtime`: connect, `auth` message, app-level ping, reconnect with backoff, events reconciled into the upload store. Never controls `uploadkit`.
 
 | Rejected | Why not |
@@ -731,7 +731,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A05 — Coil for remote images
+### V. A05 — Coil for remote images
 
 <dl><dd>
 
@@ -744,7 +744,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A06 — Test libraries
+### VI. A06 — Test libraries
 
 <dl><dd>
 
@@ -764,7 +764,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A07 — Firebase Crashlytics
+### VII. A07 — Firebase Crashlytics
 
 <dl><dd>
 
@@ -773,7 +773,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A08 — Gradle owns the build
+### VIII. A08 — Gradle owns the build
 
 <dl><dd>
 
@@ -789,7 +789,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A09 — Layers as Gradle modules
+### IX. A09 — Layers as Gradle modules
 
 <dl><dd>
 
@@ -804,7 +804,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A10 — Room for the local store
+### X. A10 — Room for the local store
 
 <dl><dd>
 
@@ -818,7 +818,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A11 — Data sources in :data, PlatformKit for system services
+### XI. A11 — Data sources in :data, PlatformKit for system services
 
 <dl><dd>
 
@@ -831,7 +831,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A12 — MVVM with ViewModel and StateFlow
+### XII. A12 — MVVM with ViewModel and StateFlow
 
 <dl><dd>
 
@@ -844,7 +844,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A13 — Presentation stays in :app
+### XIII. A13 — Presentation stays in :app
 
 <dl><dd>
 
@@ -853,7 +853,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A14 — View models take use cases through the constructor
+### XIV. A14 — View models take use cases through the constructor
 
 <dl><dd>
 
@@ -868,7 +868,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A15 — Use cases return entities
+### XV. A15 — Use cases return entities
 
 <dl><dd>
 
@@ -876,7 +876,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A16 — PlatformKit is a library, not a ring
+### XVI. A16 — PlatformKit is a library, not a ring
 
 <dl><dd>
 
@@ -884,7 +884,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A17 — Navigation 3
+### XVII. A17 — Navigation 3
 
 <dl><dd>
 
@@ -898,7 +898,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A18 — Dev menu data through use cases
+### XVIII. A18 — Dev menu data through use cases
 
 <dl><dd>
 
@@ -907,7 +907,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A19 — Feature routes and a coordinator per back stack
+### XIX. A19 — Feature routes and a coordinator per back stack
 
 <dl><dd>
 
@@ -917,7 +917,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A20 — DI modules split by layer
+### XX. A20 — DI modules split by layer
 
 <dl><dd>
 
@@ -925,7 +925,7 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A21 — Own Outcome type
+### XXI. A21 — Own Outcome type
 
 <dl><dd>
 
@@ -939,13 +939,13 @@ sealed interface Outcome<out T, out E> {
 
 </dd></dl>
 
-### A22 — Minimum SDK 29
+### XXII. A22 — Minimum SDK 29
 
 <dl><dd>
 
 - **Decision:** `minSdk = 29` (Android 10).
 - **Why:** scoped storage, `PowerManager.thermalStatus`, `BiometricPrompt` with stable `DEVICE_CREDENTIAL` behavior from 30 (29 uses `KeyguardManager` fallback), and CameraX/Media3 fully supported; covers almost all phones still in use on sites.
-- **Consequences:** on-device speech needs API 31; on 29–30 dictation falls back to the phrase library ([12.3](01-field-work.md#123-dictation-and-voice-notes)).
+- **Consequences:** on-device speech needs API 31; on 29–30 dictation falls back to the phrase library ([12.3](01-field-work.md#iii-dictation-and-voice-notes)).
 
 </dd></dl>
 
