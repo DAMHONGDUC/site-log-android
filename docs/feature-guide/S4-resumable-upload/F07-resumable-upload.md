@@ -11,39 +11,39 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — multipart, refresh, abort](#1-contract--multipart-refresh-abort)
-4. [2. Backend — shared](#2-backend--shared)
-5. [3. Sync — multipart and resume](#3-sync--multipart-and-resume)
-6. [4. Sync — launch reconciliation](#4-sync--launch-reconciliation)
-7. [5. Sync — Wi-Fi only, dedupe, URL refresh](#5-sync--wi-fi-only-dedupe-url-refresh)
-8. [6. Sync — 200-file demo](#6-sync--200-file-demo)
-9. [7. Release — signing and internal testing #1](#7-release--signing-and-internal-testing-1)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — multipart, refresh, abort](#c-contract--multipart-refresh-abort)
+4. [2. Backend — shared](#d-backend--shared)
+5. [3. Sync — multipart and resume](#e-sync--multipart-and-resume)
+6. [4. Sync — launch reconciliation](#f-sync--launch-reconciliation)
+7. [5. Sync — Wi-Fi only, dedupe, URL refresh](#g-sync--wi-fi-only-dedupe-url-refresh)
+8. [6. Sync — 200-file demo](#h-sync--200-file-demo)
+9. [7. Release — signing and internal testing #1](#i-release--signing-and-internal-testing-1)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** files over 5 MiB upload in 8 MiB parts and resume part by part after process death, reboot, an expired URL or airplane mode; the first Play internal testing build ships.
 - **Demo — offline:** 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on mobile data sends zero bytes.
 - **Demo — signed in:** 200 files / 2 GB finish with a kill and a reboot in the middle; internal testing installs from the Play Store.
-- **Spec:** [04.2](../../feature-docs/02-upload-sync.md#042-protocol), [04.3](../../feature-docs/02-upload-sync.md#043-android-background-constraints), [04.5](../../feature-docs/02-upload-sync.md#045-policy), [17](../../feature-docs/05-platform.md#17-cicd-and-play-internal-testing).
+- **Spec:** [04.2](../../feature-docs/02-upload-sync.md#ii-protocol), [04.3](../../feature-docs/02-upload-sync.md#iii-android-background-constraints), [04.5](../../feature-docs/02-upload-sync.md#v-policy), [17](../../feature-docs/05-platform.md#e-cicd-and-play-internal-testing).
 - **Starts from:** F06 (store, worker, state machine, Sync tab).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--multipart-refresh-abort) | Contract | 1h | not start | Multipart begin answer, refresh, abort |
-| [2](#2-backend--shared) | Backend | 0h | not start | Shared multipart endpoints |
-| [3](#3-sync--multipart-and-resume) | Sync | 14h | not start | `ChunkPlanner`, ranged PUT, complete with every ETag |
-| [4](#4-sync--launch-reconciliation) | Sync | 8h | not start | WorkManager ↔ store at startup |
-| [5](#5-sync--wi-fi-only-dedupe-url-refresh) | Sync | 5h | not start | Policy, proactive refresh |
-| [6](#6-sync--200-file-demo) | Sync | 3h | not start | Real coordinator behind the screens |
-| [7](#7-release--signing-and-internal-testing-1) | Release | 8h | not start | Upload key, Play App Signing, Fastlane lane |
+| [1](#c-contract--multipart-refresh-abort) | Contract | 1h | not start | Multipart begin answer, refresh, abort |
+| [2](#d-backend--shared) | Backend | 0h | not start | Shared multipart endpoints |
+| [3](#e-sync--multipart-and-resume) | Sync | 14h | not start | `ChunkPlanner`, ranged PUT, complete with every ETag |
+| [4](#f-sync--launch-reconciliation) | Sync | 8h | not start | WorkManager ↔ store at startup |
+| [5](#g-sync--wi-fi-only-dedupe-url-refresh) | Sync | 5h | not start | Policy, proactive refresh |
+| [6](#h-sync--200-file-demo) | Sync | 3h | not start | Real coordinator behind the screens |
+| [7](#i-release--signing-and-internal-testing-1) | Release | 8h | not start | Upload key, Play App Signing, Fastlane lane |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -69,7 +69,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 1. Contract — multipart, refresh, abort
+## C. Contract — multipart, refresh, abort
 
 <dl><dd>
 
@@ -77,7 +77,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 2. Backend — shared
+## D. Backend — shared
 
 <dl><dd>
 
@@ -85,11 +85,11 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 3. Sync — multipart and resume
+## E. Sync — multipart and resume
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -107,7 +107,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 4. Sync — launch reconciliation
+## F. Sync — launch reconciliation
 
 <dl><dd>
 
@@ -122,7 +122,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 5. Sync — Wi-Fi only, dedupe, URL refresh
+## G. Sync — Wi-Fi only, dedupe, URL refresh
 
 <dl><dd>
 
@@ -133,7 +133,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 6. Sync — 200-file demo
+## H. Sync — 200-file demo
 
 <dl><dd>
 
@@ -141,7 +141,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## 7. Release — signing and internal testing #1
+## I. Release — signing and internal testing #1
 
 <dl><dd>
 
@@ -157,7 +157,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -170,7 +170,7 @@ fastlane/Fastfile (android internal), Appfile                                   
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
