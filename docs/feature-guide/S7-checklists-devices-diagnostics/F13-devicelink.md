@@ -11,21 +11,21 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — mock meter profile](#1-contract--mock-meter-profile)
-4. [2. Domain — DeviceLink types](#2-domain--devicelink-types)
-5. [3. Fake data — scripted readings](#3-fake-data--scripted-readings)
-6. [4. View models — pairing and overlay](#4-view-models--pairing-and-overlay)
-7. [5. Local — BLE central inside the data source](#5-local--ble-central-inside-the-data-source)
-8. [6. Mock — the second phone as a meter](#6-mock--the-second-phone-as-a-meter)
-9. [7. Release — feature flag](#7-release--feature-flag)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — mock meter profile](#c-contract--mock-meter-profile)
+4. [2. Domain — DeviceLink types](#d-domain--devicelink-types)
+5. [3. Fake data — scripted readings](#e-fake-data--scripted-readings)
+6. [4. View models — pairing and overlay](#f-view-models--pairing-and-overlay)
+7. [5. Local — BLE central inside the data source](#g-local--ble-central-inside-the-data-source)
+8. [6. Mock — the second phone as a meter](#h-mock--the-second-phone-as-a-meter)
+9. [7. Release — feature flag](#i-release--feature-flag)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -33,17 +33,17 @@
 - **Demo — offline:** phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it.
 - **Demo — signed in:** the reading travels with the capture row; nothing else syncs.
 - **Test hardware:** two Android phones with BLE peripheral support (`BluetoothAdapter.isMultipleAdvertisementSupported`). An iPhone running the iOS mock works as phone B too: the profile is the same.
-- **Spec:** [06](../../feature-docs/01-field-work.md#06-devicelink-ble-measuring-tools).
+- **Spec:** [06](../../feature-docs/01-field-work.md#e-devicelink-ble-measuring-tools).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--mock-meter-profile) | Contract | 1h | not start | Service, characteristic, byte layout (same as iOS) |
-| [2](#2-domain--devicelink-types) | Domain | 1h | not start | `DeviceReading`, `DeviceLinkRepository` |
-| [3](#3-fake-data--scripted-readings) | Fake data | 1h | not start | Real repository over a scripted data source |
-| [4](#4-view-models--pairing-and-overlay) | View models | 3h | not start | Settings › Devices, camera overlay |
-| [5](#5-local--ble-central-inside-the-data-source) | Local | 8h | not start | `DeviceLinkManager`, profiles, data source |
-| [6](#6-mock--the-second-phone-as-a-meter) | Mock | 3h | not start | Debug-only GATT server screen |
-| [7](#7-release--feature-flag) | Release | 1h | not start | Off for users until a real meter passes |
+| [1](#c-contract--mock-meter-profile) | Contract | 1h | not start | Service, characteristic, byte layout (same as iOS) |
+| [2](#d-domain--devicelink-types) | Domain | 1h | not start | `DeviceReading`, `DeviceLinkRepository` |
+| [3](#e-fake-data--scripted-readings) | Fake data | 1h | not start | Real repository over a scripted data source |
+| [4](#f-view-models--pairing-and-overlay) | View models | 3h | not start | Settings › Devices, camera overlay |
+| [5](#g-local--ble-central-inside-the-data-source) | Local | 8h | not start | `DeviceLinkManager`, profiles, data source |
+| [6](#h-mock--the-second-phone-as-a-meter) | Mock | 3h | not start | Debug-only GATT server screen |
+| [7](#i-release--feature-flag) | Release | 1h | not start | Off for users until a real meter passes |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -69,7 +69,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 1. Contract — mock meter profile
+## C. Contract — mock meter profile
 
 <dl><dd>
 
@@ -77,7 +77,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 2. Domain — DeviceLink types
+## D. Domain — DeviceLink types
 
 <dl><dd>
 
@@ -85,7 +85,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 3. Fake data — scripted readings
+## E. Fake data — scripted readings
 
 <dl><dd>
 
@@ -93,7 +93,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 4. View models — pairing and overlay
+## F. View models — pairing and overlay
 
 <dl><dd>
 
@@ -104,7 +104,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 5. Local — BLE central inside the data source
+## G. Local — BLE central inside the data source
 
 <dl><dd>
 
@@ -120,7 +120,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 6. Mock — the second phone as a meter
+## H. Mock — the second phone as a meter
 
 <dl><dd>
 
@@ -128,7 +128,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## 7. Release — feature flag
+## I. Release — feature flag
 
 <dl><dd>
 
@@ -136,7 +136,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -147,7 +147,7 @@ app/src/debug/…/mockmeter/MockMeterScreen.kt
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

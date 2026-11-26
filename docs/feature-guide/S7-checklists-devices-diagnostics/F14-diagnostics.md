@@ -11,34 +11,34 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Domain — diagnostics snapshot](#1-domain--diagnostics-snapshot)
-4. [2. Fake data — fixed values](#2-fake-data--fixed-values)
-5. [3. View models — diagnostics and cleanup](#3-view-models--diagnostics-and-cleanup)
-6. [4. Local — storage, bundle, Crashlytics](#4-local--storage-bundle-crashlytics)
-7. [5. Release — profiling pass and internal testing #2](#5-release--profiling-pass-and-internal-testing-2)
-8. [Tests (after the feature works)](#tests-after-the-feature-works)
-9. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Domain — diagnostics snapshot](#c-domain--diagnostics-snapshot)
+4. [2. Fake data — fixed values](#d-fake-data--fixed-values)
+5. [3. View models — diagnostics and cleanup](#e-view-models--diagnostics-and-cleanup)
+6. [4. Local — storage, bundle, Crashlytics](#f-local--storage-bundle-crashlytics)
+7. [5. Release — profiling pass and internal testing #2](#g-release--profiling-pass-and-internal-testing-2)
+8. [Tests (after the feature works)](#h-tests-after-the-feature-works)
+9. [Feature done](#i-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** integrity checks, synced-only cleanup, a redacted diagnostic bundle, background-restriction hints, crash reports; second internal testing build.
 - **Demo — offline:** U3 says “All 1,284 photos check out”, shows storage, exports a redacted bundle; cleanup frees only synced files.
 - **Demo — signed in:** a test non-fatal shows in Crashlytics; internal testing #2 installs.
-- **Spec:** [09](../../feature-docs/05-platform.md#09-diagnostics-and-observability), [19](../../feature-docs/05-platform.md#19-performance-profiling).
+- **Spec:** [09](../../feature-docs/05-platform.md#c-diagnostics-and-observability), [19](../../feature-docs/05-platform.md#g-performance-profiling).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-domain--diagnostics-snapshot) | Domain | 1h | not start | Integrity result, storage, device flags |
-| [2](#2-fake-data--fixed-values) | Fake data | 1h | not start | Real `DiagnosticsRepositoryImpl` over fixed values |
-| [3](#3-view-models--diagnostics-and-cleanup) | View models | 2h | not start | U3, storage cleanup |
-| [4](#4-local--storage-bundle-crashlytics) | Local | 8h | not start | Real checks, cleanup, bundle, Crashlytics |
-| [5](#5-release--profiling-pass-and-internal-testing-2) | Release | 5h | not start | Budgets, `v*` tag |
+| [1](#c-domain--diagnostics-snapshot) | Domain | 1h | not start | Integrity result, storage, device flags |
+| [2](#d-fake-data--fixed-values) | Fake data | 1h | not start | Real `DiagnosticsRepositoryImpl` over fixed values |
+| [3](#e-view-models--diagnostics-and-cleanup) | View models | 2h | not start | U3, storage cleanup |
+| [4](#f-local--storage-bundle-crashlytics) | Local | 8h | not start | Real checks, cleanup, bundle, Crashlytics |
+| [5](#g-release--profiling-pass-and-internal-testing-2) | Release | 5h | not start | Budgets, `v*` tag |
 | — | Contract · Backend · Sync | — | — | Device only |
 
 ```mermaid
@@ -51,7 +51,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -66,7 +66,7 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 </dd></dl>
 
-## 1. Domain — diagnostics snapshot
+## C. Domain — diagnostics snapshot
 
 <dl><dd>
 
@@ -74,7 +74,7 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 </dd></dl>
 
-## 2. Fake data — fixed values
+## D. Fake data — fixed values
 
 <dl><dd>
 
@@ -82,7 +82,7 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 </dd></dl>
 
-## 3. View models — diagnostics and cleanup
+## E. View models — diagnostics and cleanup
 
 <dl><dd>
 
@@ -91,7 +91,7 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 </dd></dl>
 
-## 4. Local — storage, bundle, Crashlytics
+## F. Local — storage, bundle, Crashlytics
 
 <dl><dd>
 
@@ -104,15 +104,15 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 </dd></dl>
 
-## 5. Release — profiling pass and internal testing #2
+## G. Release — profiling pass and internal testing #2
 
 <dl><dd>
 
-- Run [19](../../feature-docs/05-platform.md#19-performance-profiling) scenarios 1–5 on a mid-range phone, save Perfetto traces; tag `v*`.
+- Run [19](../../feature-docs/05-platform.md#g-performance-profiling) scenarios 1–5 on a mid-range phone, save Perfetto traces; tag `v*`.
 
 </dd></dl>
 
-## Tests (after the feature works)
+## H. Tests (after the feature works)
 
 <dl><dd>
 
@@ -123,7 +123,7 @@ app/…/diagnostics/IntegrityCheckWorker.kt
 
 </dd></dl>
 
-## Feature done
+## I. Feature done
 
 <dl><dd>
 
