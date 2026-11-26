@@ -13,16 +13,16 @@
 
 <dl><dd>
 
-1. [Docs map](#1-docs-map)
-2. [Getting started](#2-getting-started)
-3. [Repo layout](#3-repo-layout)
-4. [iOS → Android map](#4-ios--android-map)
-5. [What is shared, what is not](#5-what-is-shared-what-is-not)
-6. [Design](#6-design)
+1. [Docs map](#a-docs-map)
+2. [Getting started](#b-getting-started)
+3. [Repo layout](#c-repo-layout)
+4. [iOS → Android map](#d-ios--android-map)
+5. [What is shared, what is not](#e-what-is-shared-what-is-not)
+6. [Design](#f-design)
 
 </dd></dl>
 
-## 1. Docs map
+## A. Docs map
 
 <dl><dd>
 
@@ -38,13 +38,13 @@
 | [05-platform.md](docs/feature-docs/05-platform.md) | Dev setup · 09 Diagnostics · Testing · 17 CI/CD · 18 Push and deep links · 19 Profiling |
 | [06-navigation.md](docs/feature-docs/06-navigation.md) | Navigation map: root states, tabs, every route, sheets and dialogs, deep links |
 | [compose-rules.md](docs/compose-rules.md) | Compose rules: small composables, state, design tokens, strings |
-| Design | Shared with iOS: HTML pages and Figma links in [§6 Design](#6-design) |
+| Design | Shared with iOS: HTML pages and Figma links in [§6 Design](#f-design) |
 
 - Docs rule: content sits indented under its title. After editing any `.md`, run `python3 tools/docs/indent-md.py`.
 
 </dd></dl>
 
-## 2. Getting started
+## B. Getting started
 
 <dl><dd>
 
@@ -55,11 +55,11 @@
 | 3 | Create an emulator: **Device Manager → Pixel 9, API 36** (keep a real phone for camera and Bluetooth) |
 | 4 | Run the `app` configuration (⌃R / Shift+F10); tests: `./gradlew testDebugUnitTest` |
 | 5 | `./gradlew spotlessApply detekt lint` before every commit; CI runs the same |
-| 6 | Full tooling (format on save, Live Edit, previews): [05-platform § Dev setup](docs/feature-docs/05-platform.md#dev-setup) |
+| 6 | Full tooling (format on save, Live Edit, previews): [05-platform § Dev setup](docs/feature-docs/05-platform.md#b-dev-setup) |
 
 </dd></dl>
 
-## 3. Repo layout
+## C. Repo layout
 
 <dl><dd>
 
@@ -95,7 +95,7 @@ site-log-android/
 
 </dd></dl>
 
-## 4. iOS → Android map
+## D. iOS → Android map
 
 <dl><dd>
 
@@ -131,21 +131,21 @@ site-log-android/
 
 </dd></dl>
 
-## 5. What is shared, what is not
+## E. What is shared, what is not
 
 <dl><dd>
 
 | Shared with iOS | Android only |
 |---|---|
 | Product, data model, feature numbers, sprint order | Gradle modules, Hilt, Room, WorkManager |
-| Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §10](docs/feature-docs/03-backend.md#10-push-registration)) | `platform: "android"` gets a data-only FCM message |
+| Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §10](docs/feature-docs/03-backend.md#j-push-registration)) | `platform: "android"` gets a data-only FCM message |
 | Firebase project (`sitelog-dev`, `sitelog-prod`) | An Android app in each Firebase project, SHA-1/SHA-256 fingerprints |
 | Design plan, mockups, Figma | Material 3 components, 48 dp touch targets |
 | Backend guides in site-log-be | Emulator reaches the Mac at `localhost` after `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` |
 
 </dd></dl>
 
-## 6. Design
+## F. Design
 
 <dl><dd>
 
@@ -158,6 +158,6 @@ site-log-android/
 | 03 Android: 79 screens in Material 3 + 3 dark | [3-android.html](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/3-android.html) | [03 Android](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design?node-id=54-3) |
 | 05 System design: 28 components, Android beside iOS | [5-system-design.html](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/5-system-design.html) | Not imported yet |
 
-- Plan and screen inventory: [00-design-plan.md](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md); Figma sync status: [figma-sync](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/figma-sync/README.md); Material 3 mapping: [compose-rules §5](docs/compose-rules.md#5-design-system).
+- Plan and screen inventory: [00-design-plan.md](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md); Figma sync status: [figma-sync](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/figma-sync/README.md); Material 3 mapping: [compose-rules §5](docs/compose-rules.md#e-design-system).
 
 </dd></dl>
