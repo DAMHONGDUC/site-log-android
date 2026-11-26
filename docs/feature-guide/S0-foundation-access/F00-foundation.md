@@ -516,7 +516,7 @@ detekt {
 <b>File</b> · <b class="tag-new">New</b> · `config/detekt/detekt.yml`
 The detekt rules this project changes; everything else is detekt's default.
 
-<b>Explain</b> · Defaults clash with Compose and with the error rules: composables are `PascalCase`, repositories catch `Exception` on purpose ([00 §4.6](../../feature-docs/00-overview.md#vi-error-handling)), tokens are numbers, previews look unused.
+<b>Explain</b> · Defaults clash with Compose and with the error rules: composables are `PascalCase`, repositories catch `Exception` on purpose ([00 §E.VI](../../feature-docs/00-overview.md#vi-error-handling)), tokens are numbers, previews look unused.
 
 <details>
 <summary><b>Code</b></summary>
@@ -533,7 +533,7 @@ complexity:
     ignoreAnnotated: ['Composable']
 
 style:
-  # Repositories catch Exception on purpose and rethrow CancellationException (00-overview §4.6)
+  # Repositories catch Exception on purpose and rethrow CancellationException (00-overview §E.VI)
   ReturnCount:
     max: 4
     excludeGuardClauses: true
@@ -1243,7 +1243,7 @@ fi
 ---
 
 <b>File</b> · <b class="tag-new">New</b> · `tools/ci/check-imports.sh`
-Enforces the layer rules of [00 §4.2](../../feature-docs/00-overview.md#ii-layers-and-dependency-rules) that modules alone cannot.
+Enforces the layer rules of [00 §E.II](../../feature-docs/00-overview.md#ii-layers-and-dependency-rules) that modules alone cannot.
 
 <details>
 <summary><b>Code</b></summary>
@@ -1297,7 +1297,7 @@ exit "$failed"
 | `tokens/DSHex.kt` | `0xRRGGBB` → ARGB `Int` (tested) |
 | `tokens/DSColor.kt` | Light and dark palettes from iOS `docs/design/html/tokens.js` `COLOR_TOKENS` |
 | `tokens/DSSpacing.kt` | `spacing0` … `spacing52` in `dp` (same names as iOS) |
-| `tokens/DSTextStyle.kt` | The 11 text styles in `sp` ([compose rules §5](../../compose-rules.md#e-design-system)) |
+| `tokens/DSTextStyle.kt` | The 11 text styles in `sp` ([compose rules §E](../../compose-rules.md#e-design-system)) |
 | `theme/SiteLogTheme.kt` | Picks the palette, provides it, builds the Material `ColorScheme` and `Typography` |
 | `components/` | `DSButton`, `DSListRow`, `DSChip`, `DSEmptyState`, `DSSectionHeader`, `DSStatusMarker`, `DSTextField`, `DSConfirmDialog` (skeleton look; F18 finishes them) |
 | `gallery/DSGallery.kt` | Every token and component, previewed light and dark |
@@ -1535,7 +1535,7 @@ object DSTextStyle {
     )
 
     // pageTitle, title, section, headline, subhead, footnote, caption, figure:
-    // the same shape, values from the table in compose-rules.md §5
+    // the same shape, values from the table in compose-rules.md §H
 }
 ```
 

@@ -31,7 +31,7 @@
 - **Goal:** sign in with Google, Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.
 - **Demo — offline:** Continue offline still works; Settings › Account offers sign-in.
 - **Demo — signed in:** A2 → Google → tabs; relaunch in airplane mode goes straight in; the same Apple ID signs in on the iPhone too.
-- **Spec:** [08.1](../../feature-docs/02-upload-sync.md#i-offline-first-and-auth), [03-backend §5](../../feature-docs/03-backend.md#e-auth-and-account).
+- **Spec:** [08.1](../../feature-docs/02-upload-sync.md#i-offline-first-and-auth), [03-backend §E](../../feature-docs/03-backend.md#e-auth-and-account).
 - **Starts from:** F01 (`SignInViewModel` with logging stubs) and the skeleton `settings/account/`.
 
 | Step | Layer | Hours | Status | What |
@@ -90,7 +90,7 @@ app/src/debug/google-services.json, app/src/release/google-services.json       #
 | `DeleteAccountDTO` | `deletedObjects`, `abortedUploads`, `deletedRows` |
 | Error body | `{ error: { code, message } }` → `ErrorBodyDTO` |
 
-- **Check:** DTOs decode the samples in [site-log-be 01-api §5](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md).
+- **Check:** DTOs decode the samples in [site-log-be 01-api §E](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md).
 
 </dd></dl>
 

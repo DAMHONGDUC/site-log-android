@@ -31,7 +31,7 @@
 - **Goal:** projects, sessions and locations end to end on the phone, with every field the sync engine (F04) needs.
 - **Demo — offline:** project → 80 generated locations → walkthrough, in airplane mode, kept after process death.
 - **Demo — signed in:** the same flow; data moves between devices in F04.
-- **Spec:** [01](../../feature-docs/01-field-work.md#b-projects-sessions-locations), [00 §3](../../feature-docs/00-overview.md#d-data-model), [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables).
+- **Spec:** [01](../../feature-docs/01-field-work.md#b-projects-sessions-locations), [00 §D](../../feature-docs/00-overview.md#d-data-model), [03-backend §F.III](../../feature-docs/03-backend.md#iii-synced-tables).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
@@ -202,7 +202,7 @@ flowchart LR
 <dl><dd>
 
 - **Goal:** the data source `Impl`s keep their types and methods; inside they use Room DAOs.
-- **Spec:** [00 §3.4](../../feature-docs/00-overview.md#iv-schema-versioning).
+- **Spec:** [00 §D.IV](../../feature-docs/00-overview.md#iv-schema-versioning).
 
 | Action | File | Holds |
 |---|---|---|
