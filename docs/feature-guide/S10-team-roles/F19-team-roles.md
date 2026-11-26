@@ -3,7 +3,7 @@
 <dl><dd>
 
 - Sprint [S10](README.md) · 30h · skeleton guide — parts, files, order, tests. Code is added when the feature starts.
-- Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md) · calls: [site-log-be · 01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#13-team) · client rules: [03-backend §13](../../feature-docs/03-backend.md#13-team-and-roles) · backend: [site-log-be F19](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S10-team-roles/F19-team-roles.md) · twin: [iOS F19](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S10-team-roles/F19-team-roles.md).
+- Rules: [site-log-be · 05-team-and-roles](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md) · calls: [site-log-be · 01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team) · client rules: [03-backend §13](../../feature-docs/03-backend.md#m-team-and-roles) · backend: [site-log-be F19](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S10-team-roles/F19-team-roles.md) · twin: [iOS F19](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S10-team-roles/F19-team-roles.md).
 - Design: Team and roles screens T1–T8 on page 02 / 03 of the [design pages](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md).
 
 </dd></dl>
@@ -12,20 +12,20 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [1. Contract](#1-contract)
-3. [2. Domain — roles and permissions](#2-domain--roles-and-permissions)
-4. [3. Data — team repository](#3-data--team-repository)
-5. [4. Gate every screen by role](#4-gate-every-screen-by-role)
-6. [5. Team screens](#5-team-screens)
-7. [6. Invite link, join, not a member](#6-invite-link-join-not-a-member)
-8. [7. Not allowed and access changes](#7-not-allowed-and-access-changes)
-9. [Tests](#tests)
-10. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [1. Contract](#b-contract)
+3. [2. Domain — roles and permissions](#c-domain--roles-and-permissions)
+4. [3. Data — team repository](#d-data--team-repository)
+5. [4. Gate every screen by role](#e-gate-every-screen-by-role)
+6. [5. Team screens](#f-team-screens)
+7. [6. Invite link, join, not a member](#g-invite-link-join-not-a-member)
+8. [7. Not allowed and access changes](#h-not-allowed-and-access-changes)
+9. [Tests](#i-tests)
+10. [Feature done](#j-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
@@ -35,13 +35,13 @@
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract) | Contract | 2h | not start | DTOs for `/me`, members, invitations (preview, resend), member events; `createdBy` |
-| [2](#2-domain--roles-and-permissions) | Domain | 4h | not start | `Role`, `Action`, `Permissions.can(role, action, row)` |
-| [3](#3-data--team-repository) | Data | 4h | not start | Team repository, role cache, `/me` on start |
-| [4](#4-gate-every-screen-by-role) | UI | 6h | not start | Hide or disable actions; Viewer read-only Home and issue (T7, T8) |
-| [5](#5-team-screens) | UI | 8h | not start | T1 Team, T2 Invite, T3 Member, T4 Project members |
-| [6](#6-invite-link-join-not-a-member) | Platform + UI | 4h | not start | Invite link, T5 Join, T6 Not a member |
-| [7](#7-not-allowed-and-access-changes) | Data + UI | 2h | not start | `403 forbidden`, `rejected forbidden:<action>`, resync |
+| [1](#b-contract) | Contract | 2h | not start | DTOs for `/me`, members, invitations (preview, resend), member events; `createdBy` |
+| [2](#c-domain--roles-and-permissions) | Domain | 4h | not start | `Role`, `Action`, `Permissions.can(role, action, row)` |
+| [3](#d-data--team-repository) | Data | 4h | not start | Team repository, role cache, `/me` on start |
+| [4](#e-gate-every-screen-by-role) | UI | 6h | not start | Hide or disable actions; Viewer read-only Home and issue (T7, T8) |
+| [5](#f-team-screens) | UI | 8h | not start | T1 Team, T2 Invite, T3 Member, T4 Project members |
+| [6](#g-invite-link-join-not-a-member) | Platform + UI | 4h | not start | Invite link, T5 Join, T6 Not a member |
+| [7](#h-not-allowed-and-access-changes) | Data + UI | 2h | not start | `403 forbidden`, `rejected forbidden:<action>`, resync |
 
 ```mermaid
 flowchart LR
@@ -55,28 +55,28 @@ flowchart LR
 
 </dd></dl>
 
-## 1. Contract
+## B. Contract
 
 <dl><dd>
 
 - `:data` `models/remote/MemberDTO.kt`, `InvitationDTO.kt`, `InvitePreviewDTO.kt`, `MemberEventDTO.kt`, `MeDTO.kt`; `createdBy` on synced DTOs.
 - `role` is `admin` · `manager` · `inspector` · `viewer`; `projectIds` is a list or `"all"`.
-- **Check:** the DTOs decode the JSON samples of [01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#13-team) byte for byte.
+- **Check:** the DTOs decode the JSON samples of [01-api §13](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team) byte for byte.
 
 </dd></dl>
 
-## 2. Domain — roles and permissions
+## C. Domain — roles and permissions
 
 <dl><dd>
 
 - `:domain` `entities/team/` (`Role`, `Member`, `Invitation`, `InvitePreview`, `MemberEvent`, `Action`), `usecases/team/`.
-- `Permissions.can(role, action, row)` is the table of [05 §3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md#3-permissions) as data, including "own, same day" (needs `createdBy` and the creation time).
+- `Permissions.can(role, action, row)` is the table of [05 §3](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md#c-permissions) as data, including "own, same day" (needs `createdBy` and the creation time).
 - Use cases: `LoadMe`, `ListMembers`, `InviteMember`, `CancelInvitation`, `ChangeRole`, `RemoveMember`, `SetProjectMembers`, `AcceptInvitation`.
 - **Check:** a unit test walks the whole permission table for the four roles.
 
 </dd></dl>
 
-## 3. Data — team repository
+## D. Data — team repository
 
 <dl><dd>
 
@@ -87,7 +87,7 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Gate every screen by role
+## E. Gate every screen by role
 
 <dl><dd>
 
@@ -106,7 +106,7 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Team screens
+## F. Team screens
 
 <dl><dd>
 
@@ -124,7 +124,7 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Invite link, join, not a member
+## G. Invite link, join, not a member
 
 <dl><dd>
 
@@ -135,7 +135,7 @@ flowchart LR
 
 </dd></dl>
 
-## 7. Not allowed and access changes
+## H. Not allowed and access changes
 
 <dl><dd>
 
@@ -145,7 +145,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests
+## I. Tests
 
 <dl><dd>
 
@@ -158,7 +158,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## J. Feature done
 
 <dl><dd>
 
