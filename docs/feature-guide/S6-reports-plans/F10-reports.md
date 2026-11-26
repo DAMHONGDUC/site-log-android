@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — verify and branding](#1-contract--verify-and-branding)
-4. [2. Domain — report types, audit, pagination](#2-domain--report-types-audit-pagination)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — the report flow](#4-view-models--the-report-flow)
-7. [5. Local — CSV, PDF, audit chain](#5-local--csv-pdf-audit-chain)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — branding](#7-sync--branding)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — verify and branding](#c-contract--verify-and-branding)
+4. [2. Domain — report types, audit, pagination](#d-domain--report-types-audit-pagination)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — the report flow](#f-view-models--the-report-flow)
+7. [5. Local — CSV, PDF, audit chain](#g-local--csv-pdf-audit-chain)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — branding](#i-sync--branding)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** a signed, branded PDF and a CSV from one session snapshot; every sensitive action written to an HMAC-chained audit log.
 - **Demo — offline:** session → report builder → branding → two signatures → PDF + CSV shared in airplane mode; the audit chain verifies at launch.
 - **Demo — signed in:** branding appears on the second device; a code printed in the PDF resolves at `GET /verify/:code`.
-- **Spec:** [05](../../feature-docs/04-reporting-security.md#05-pdf-and-spreadsheet-export), [07.3](../../feature-docs/04-reporting-security.md#073-audit-log), [03-backend §8](../../feature-docs/03-backend.md#8-verify).
+- **Spec:** [05](../../feature-docs/04-reporting-security.md#b-pdf-and-spreadsheet-export), [07.3](../../feature-docs/04-reporting-security.md#iii-audit-log), [03-backend §8](../../feature-docs/03-backend.md#h-verify).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--verify-and-branding) | Contract | 1h | not start | `VerifyDTO`, `ReportBrandingDTO` |
-| [2](#2-domain--report-types-audit-pagination) | Domain | 3h | not start | `ReportPage`, `AuditEntry`, `LayOutReportUseCase` |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 2h | not start | Sample PDF, in-memory branding and audit |
-| [4](#4-view-models--the-report-flow) | View models | 4h | not start | Builder, branding, signatures, preview |
-| [5](#5-local--csv-pdf-audit-chain) | Local | 21h | not start | CSV writer, `PdfDocument` renderer, audit storage and Keystore key |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared branding table, verify |
-| [7](#7-sync--branding) | Sync | 2h | not start | Branding syncable |
+| [1](#c-contract--verify-and-branding) | Contract | 1h | not start | `VerifyDTO`, `ReportBrandingDTO` |
+| [2](#d-domain--report-types-audit-pagination) | Domain | 3h | not start | `ReportPage`, `AuditEntry`, `LayOutReportUseCase` |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 2h | not start | Sample PDF, in-memory branding and audit |
+| [4](#f-view-models--the-report-flow) | View models | 4h | not start | Builder, branding, signatures, preview |
+| [5](#g-local--csv-pdf-audit-chain) | Local | 21h | not start | CSV writer, `PdfDocument` renderer, audit storage and Keystore key |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared branding table, verify |
+| [7](#i-sync--branding) | Sync | 2h | not start | Branding syncable |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -72,7 +72,7 @@ app/src/main/res/xml/file_paths.xml                                  # FileProvi
 
 </dd></dl>
 
-## 1. Contract — verify and branding
+## C. Contract — verify and branding
 
 <dl><dd>
 
@@ -81,7 +81,7 @@ app/src/main/res/xml/file_paths.xml                                  # FileProvi
 
 </dd></dl>
 
-## 2. Domain — report types, audit, pagination
+## D. Domain — report types, audit, pagination
 
 <dl><dd>
 
@@ -90,7 +90,7 @@ app/src/main/res/xml/file_paths.xml                                  # FileProvi
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
@@ -98,7 +98,7 @@ app/src/main/res/xml/file_paths.xml                                  # FileProvi
 
 </dd></dl>
 
-## 4. View models — the report flow
+## F. View models — the report flow
 
 <dl><dd>
 
@@ -113,11 +113,11 @@ app/src/main/res/xml/file_paths.xml                                  # FileProvi
 
 </dd></dl>
 
-## 5. Local — CSV, PDF, audit chain
+## G. Local — CSV, PDF, audit chain
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -141,7 +141,7 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -149,7 +149,7 @@ flowchart LR
 
 </dd></dl>
 
-## 7. Sync — branding
+## I. Sync — branding
 
 <dl><dd>
 
@@ -157,7 +157,7 @@ flowchart LR
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -169,7 +169,7 @@ flowchart LR
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 

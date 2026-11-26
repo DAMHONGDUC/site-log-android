@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — plan sheet DTO](#1-contract--plan-sheet-dto)
-4. [2. Domain — plan types and pins](#2-domain--plan-types-and-pins)
-5. [3. Fake data — data sources in memory](#3-fake-data--data-sources-in-memory)
-6. [4. View models — the plans screens](#4-view-models--the-plans-screens)
-7. [5. Local — import, tiles, pins](#5-local--import-tiles-pins)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — plan sheets and plan files](#7-sync--plan-sheets-and-plan-files)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — plan sheet DTO](#c-contract--plan-sheet-dto)
+4. [2. Domain — plan types and pins](#d-domain--plan-types-and-pins)
+5. [3. Fake data — data sources in memory](#e-fake-data--data-sources-in-memory)
+6. [4. View models — the plans screens](#f-view-models--the-plans-screens)
+7. [5. Local — import, tiles, pins](#g-local--import-tiles-pins)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — plan sheets and plan files](#i-sync--plan-sheets-and-plan-files)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** import PDF or image plans, view them tiled, pin each issue at one 0…1 point.
 - **Demo — offline:** import a real PDF plan from Files, long-press to pin issues; pins survive relaunch.
 - **Demo — signed in:** the sheet and its pins appear on the second device; the plan file uploads through F06.
-- **Spec:** [11](../../feature-docs/01-field-work.md#11-floor-plans-and-issue-pins).
+- **Spec:** [11](../../feature-docs/01-field-work.md#f-floor-plans-and-issue-pins).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--plan-sheet-dto) | Contract | 1h | not start | `PlanSheetDTO`, plan file key |
-| [2](#2-domain--plan-types-and-pins) | Domain | 1h | not start | `PlanSheet`, `Pin`, import / pin / move use cases |
-| [3](#3-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `PlanRepositoryImpl` |
-| [4](#4-view-models--the-plans-screens) | View models | 5h | not start | List, viewer, pin preview, import |
-| [5](#5-local--import-tiles-pins) | Local | 9h | not start | SAF import, hashed files, `PdfRenderer` tiles, pins |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared plan sheets table |
-| [7](#7-sync--plan-sheets-and-plan-files) | Sync | 2h | not start | Sheets syncable; files through the upload queue |
+| [1](#c-contract--plan-sheet-dto) | Contract | 1h | not start | `PlanSheetDTO`, plan file key |
+| [2](#d-domain--plan-types-and-pins) | Domain | 1h | not start | `PlanSheet`, `Pin`, import / pin / move use cases |
+| [3](#e-fake-data--data-sources-in-memory) | Fake data | 1h | not start | Real `PlanRepositoryImpl` |
+| [4](#f-view-models--the-plans-screens) | View models | 5h | not start | List, viewer, pin preview, import |
+| [5](#g-local--import-tiles-pins) | Local | 9h | not start | SAF import, hashed files, `PdfRenderer` tiles, pins |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared plan sheets table |
+| [7](#i-sync--plan-sheets-and-plan-files) | Sync | 2h | not start | Sheets syncable; files through the upload queue |
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -70,15 +70,15 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## 1. Contract — plan sheet DTO
+## C. Contract — plan sheet DTO
 
 <dl><dd>
 
-- Fields per [03-backend §6.3](../../feature-docs/03-backend.md#63-synced-tables); key `{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}`.
+- Fields per [03-backend §6.3](../../feature-docs/03-backend.md#iii-synced-tables); key `{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}`.
 
 </dd></dl>
 
-## 2. Domain — plan types and pins
+## D. Domain — plan types and pins
 
 <dl><dd>
 
@@ -86,7 +86,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## 3. Fake data — data sources in memory
+## E. Fake data — data sources in memory
 
 <dl><dd>
 
@@ -94,7 +94,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## 4. View models — the plans screens
+## F. View models — the plans screens
 
 <dl><dd>
 
@@ -107,7 +107,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## 5. Local — import, tiles, pins
+## G. Local — import, tiles, pins
 
 <dl><dd>
 
@@ -123,7 +123,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -131,7 +131,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## 7. Sync — plan sheets and plan files
+## I. Sync — plan sheets and plan files
 
 <dl><dd>
 
@@ -139,7 +139,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -149,7 +149,7 @@ app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
