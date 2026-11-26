@@ -11,38 +11,38 @@
 
 <dl><dd>
 
-1. [Overview](#overview)
-2. [Target structure](#target-structure)
-3. [1. Contract — pull and push DTOs](#1-contract--pull-and-push-dtos)
-4. [2. Domain — sync status and use cases](#2-domain--sync-status-and-use-cases)
-5. [3. Fake data — engine over in-memory data sources](#3-fake-data--engine-over-in-memory-data-sources)
-6. [4. View models — sync status and account](#4-view-models--sync-status-and-account)
-7. [5. Local — outbox and cursor in Room](#5-local--outbox-and-cursor-in-room)
-8. [6. Backend — shared](#6-backend--shared)
-9. [7. Sync — real server, triggers, two devices](#7-sync--real-server-triggers-two-devices)
-10. [Tests (after the feature works)](#tests-after-the-feature-works)
-11. [Feature done](#feature-done)
+1. [Overview](#a-overview)
+2. [Target structure](#b-target-structure)
+3. [1. Contract — pull and push DTOs](#c-contract--pull-and-push-dtos)
+4. [2. Domain — sync status and use cases](#d-domain--sync-status-and-use-cases)
+5. [3. Fake data — engine over in-memory data sources](#e-fake-data--engine-over-in-memory-data-sources)
+6. [4. View models — sync status and account](#f-view-models--sync-status-and-account)
+7. [5. Local — outbox and cursor in Room](#g-local--outbox-and-cursor-in-room)
+8. [6. Backend — shared](#h-backend--shared)
+9. [7. Sync — real server, triggers, two devices](#i-sync--real-server-triggers-two-devices)
+10. [Tests (after the feature works)](#j-tests-after-the-feature-works)
+11. [Feature done](#k-feature-done)
 
 </dd></dl>
 
-## Overview
+## A. Overview
 
 <dl><dd>
 
 - **Goal:** one engine that moves every synced table between devices (Android and iOS); projects, sessions and locations go first.
 - **Demo — offline:** edits queue in the outbox; the Sync tab says how many are waiting; process death keeps them.
 - **Demo — signed in:** an Android phone and an iPhone on one account converge within one interval; deletes propagate; an exported session never reopens.
-- **Spec:** [08.2](../../feature-docs/02-upload-sync.md#082-protocol), [08.3](../../feature-docs/02-upload-sync.md#083-client-engine), [03-backend §6](../../feature-docs/03-backend.md#6-sync).
+- **Spec:** [08.2](../../feature-docs/02-upload-sync.md#ii-protocol-1), [08.3](../../feature-docs/02-upload-sync.md#iii-client-engine), [03-backend §6](../../feature-docs/03-backend.md#f-sync).
 
 | Step | Layer | Hours | Status | What |
 |---|---|---|---|---|
-| [1](#1-contract--pull-and-push-dtos) | Contract | 2h | not start | `/sync/pull`, `/sync/push` DTOs |
-| [2](#2-domain--sync-status-and-use-cases) | Domain | 1h | not start | `SyncStatus`, `SyncRepository`, use cases |
-| [3](#3-fake-data--engine-over-in-memory-data-sources) | Fake data | 18h | not start | Real engine over an in-memory outbox and server |
-| [4](#4-view-models--sync-status-and-account) | View models | 3h | not start | Sync tab status, account |
-| [5](#5-local--outbox-and-cursor-in-room) | Local | 6h | not start | Outbox and cursor tables; F03 data sources write outbox rows |
-| [6](#6-backend--shared) | Backend | 0h | not start | Shared `/sync/*` |
-| [7](#7-sync--real-server-triggers-two-devices) | Sync | 7h | not start | `HttpClient`, triggers, periodic work, convergence |
+| [1](#c-contract--pull-and-push-dtos) | Contract | 2h | not start | `/sync/pull`, `/sync/push` DTOs |
+| [2](#d-domain--sync-status-and-use-cases) | Domain | 1h | not start | `SyncStatus`, `SyncRepository`, use cases |
+| [3](#e-fake-data--engine-over-in-memory-data-sources) | Fake data | 18h | not start | Real engine over an in-memory outbox and server |
+| [4](#f-view-models--sync-status-and-account) | View models | 3h | not start | Sync tab status, account |
+| [5](#g-local--outbox-and-cursor-in-room) | Local | 6h | not start | Outbox and cursor tables; F03 data sources write outbox rows |
+| [6](#h-backend--shared) | Backend | 0h | not start | Shared `/sync/*` |
+| [7](#i-sync--real-server-triggers-two-devices) | Sync | 7h | not start | `HttpClient`, triggers, periodic work, convergence |
 
 ```mermaid
 flowchart LR
@@ -56,7 +56,7 @@ flowchart LR
 
 </dd></dl>
 
-## Target structure
+## B. Target structure
 
 <dl><dd>
 
@@ -74,7 +74,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 1. Contract — pull and push DTOs
+## C. Contract — pull and push DTOs
 
 <dl><dd>
 
@@ -87,7 +87,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 2. Domain — sync status and use cases
+## D. Domain — sync status and use cases
 
 <dl><dd>
 
@@ -99,11 +99,11 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 3. Fake data — engine over in-memory data sources
+## E. Fake data — engine over in-memory data sources
 
 <dl><dd>
 
-#### Overview
+#### 1. Overview
 
 <dl><dd>
 
@@ -118,7 +118,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-#### Steps (split into tasks)
+#### 2. Steps (split into tasks)
 
 <dl><dd>
 
@@ -132,7 +132,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 4. View models — sync status and account
+## F. View models — sync status and account
 
 <dl><dd>
 
@@ -141,7 +141,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 5. Local — outbox and cursor in Room
+## G. Local — outbox and cursor in Room
 
 <dl><dd>
 
@@ -156,7 +156,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 6. Backend — shared
+## H. Backend — shared
 
 <dl><dd>
 
@@ -166,7 +166,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## 7. Sync — real server, triggers, two devices
+## I. Sync — real server, triggers, two devices
 
 <dl><dd>
 
@@ -181,7 +181,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## Tests (after the feature works)
+## J. Tests (after the feature works)
 
 <dl><dd>
 
@@ -192,7 +192,7 @@ app/…/sync/SyncWorker.kt, SyncTriggers.kt                                     
 
 </dd></dl>
 
-## Feature done
+## K. Feature done
 
 <dl><dd>
 
