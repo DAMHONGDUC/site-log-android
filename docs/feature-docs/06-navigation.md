@@ -2,7 +2,7 @@
 
 <dl><dd>
 
-- Where every screen lives, how it opens and which route reaches it. The rule behind it: [A19](00-overview.md#a19--feature-routes-and-a-coordinator-per-back-stack); screen ids and flows: [design page 04](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/4-flows.html) (46 flows, every screen in at least one) and the [screen inventory](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md#3-screen-inventory).
+- Where every screen lives, how it opens and which route reaches it. The rule behind it: [A19](00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack); screen ids and flows: [design page 04](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/4-flows.html) (46 flows, every screen in at least one) and the [screen inventory](https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md#3-screen-inventory).
 - Each tab owns one Navigation 3 back stack (`NavDisplay`) and one `NavigationCoordinator`; each feature owns its route type in `presentation/<feature>/<Feature>Route.kt` with `<feature>Entries()`.
 
 </dd></dl>
@@ -11,17 +11,17 @@
 
 <dl><dd>
 
-1. [Shape](#1-shape)
-2. [Root states](#2-root-states)
-3. [Tabs](#3-tabs)
-4. [Routes](#4-routes)
-5. [Sheets, covers, dialogs](#5-sheets-covers-dialogs)
-6. [Deep links](#6-deep-links)
-7. [Rules](#7-rules)
+1. [Shape](#a-shape)
+2. [Root states](#b-root-states)
+3. [Tabs](#c-tabs)
+4. [Routes](#d-routes)
+5. [Sheets, covers, dialogs](#e-sheets-covers-dialogs)
+6. [Deep links](#f-deep-links)
+7. [Rules](#g-rules)
 
 </dd></dl>
 
-## 1. Shape
+## A. Shape
 
 <dl><dd>
 
@@ -47,7 +47,7 @@ flowchart LR
 
 </dd></dl>
 
-## 2. Root states
+## B. Root states
 
 <dl><dd>
 
@@ -65,7 +65,7 @@ flowchart LR
 
 </dd></dl>
 
-## 3. Tabs
+## C. Tabs
 
 <dl><dd>
 
@@ -81,7 +81,7 @@ flowchart LR
 
 </dd></dl>
 
-## 4. Routes
+## D. Routes
 
 <dl><dd>
 
@@ -116,7 +116,7 @@ flowchart LR
 
 </dd></dl>
 
-## 5. Sheets, covers, dialogs
+## E. Sheets, covers, dialogs
 
 <dl><dd>
 
@@ -147,11 +147,11 @@ flowchart LR
 
 </dd></dl>
 
-## 6. Deep links
+## F. Deep links
 
 <dl><dd>
 
-- One parser, one router ([18](05-platform.md#18-push-notifications-and-deep-links)); the router holds the link until the root state is `Main` (after unlock and sign-in), then switches the current project if needed, selects the tab and pushes.
+- One parser, one router ([18](05-platform.md#f-push-notifications-and-deep-links)); the router holds the link until the root state is `Main` (after unlock and sign-in), then switches the current project if needed, selects the tab and pushes.
 
 | Link | Tab | Pushes |
 |---|---|---|
@@ -164,7 +164,7 @@ flowchart LR
 
 </dd></dl>
 
-## 7. Rules
+## G. Rules
 
 <dl><dd>
 

@@ -8,10 +8,10 @@
 
 | Path | Carries | Spec |
 |---|---|---|
-| HTTPS presigned PUT | Bytes | [04](#04-upload-engine) |
-| Delta sync | Metadata | [08](#08-auth-and-sync) |
-| WebSocket | Server-side job state | [10](#10-realtime-progress-channel) |
-| BLE | Measuring tools only | [06](01-field-work.md#06-devicelink-ble-measuring-tools) |
+| HTTPS presigned PUT | Bytes | [04](#b-upload-engine) |
+| Delta sync | Metadata | [08](#c-auth-and-sync) |
+| WebSocket | Server-side job state | [10](#d-realtime-progress-channel) |
+| BLE | Measuring tools only | [06](01-field-work.md#e-devicelink-ble-measuring-tools) |
 
 </dd></dl>
 
@@ -19,16 +19,16 @@
 
 <dl><dd>
 
-- [04 Upload engine](#04-upload-engine) — boundary, protocol, Android background constraints, state machine, policy
-- [08 Auth and sync](#08-auth-and-sync) — offline-first and auth, protocol, client engine
-- [10 Realtime progress channel](#10-realtime-progress-channel)
-- [Beginner terms](#beginner-terms)
+- [04 Upload engine](#b-upload-engine) — boundary, protocol, Android background constraints, state machine, policy
+- [08 Auth and sync](#c-auth-and-sync) — offline-first and auth, protocol, client engine
+- [10 Realtime progress channel](#d-realtime-progress-channel)
+- [Beginner terms](#a-beginner-terms)
 
 ---
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -41,15 +41,15 @@
 
 </dd></dl>
 
-## 04. Upload engine
+## B. Upload engine
 
 <dl><dd>
 
-- Module: `:platformkit` `uploadkit/` — standalone, uses nothing else from SiteLog ([A02](00-overview.md#a02--hand-written-upload-engine))
+- Module: `:platformkit` `uploadkit/` — standalone, uses nothing else from SiteLog ([A02](00-overview.md#ii-a02--hand-written-upload-engine))
 
 **Goal:** move 150–250 files and several GB to S3, surviving network loss, Doze, process death, reboot and presigned-URL expiry.
 
-### 04.1 Boundary
+### I. Boundary
 
 <dl><dd>
 
@@ -71,11 +71,11 @@ interface UploadStore {
 
 </dd></dl>
 
-### 04.2 Protocol
+### II. Protocol
 
 <dl><dd>
 
-- Same calls as iOS; the backend never touches bytes ([03-backend §7](03-backend.md#7-uploads)).
+- Same calls as iOS; the backend never touches bytes ([03-backend §7](03-backend.md#g-uploads)).
 
 | Step | Call | Returns |
 |---|---|---|
@@ -90,7 +90,7 @@ interface UploadStore {
 
 </dd></dl>
 
-### 04.3 Android background constraints
+### III. Android background constraints
 
 <dl><dd>
 
@@ -115,11 +115,11 @@ interface UploadStore {
 | Work for a job id the store does not know | Missing | Cancel by tag, log |
 | No work | Job `UPLOADING` | Reset to `PENDING`, enqueue the queue work |
 
-- A [realtime](#10-realtime-progress-channel) `snapshot` adds server state; jobs only move forward.
+- A [realtime](#d-realtime-progress-channel) `snapshot` adds server state; jobs only move forward.
 
 </dd></dl>
 
-### 04.4 State machine
+### IV. State machine
 
 <dl><dd>
 
@@ -167,17 +167,17 @@ class UploadStateMachine(private val random: Random) {
 
 </dd></dl>
 
-### 04.5 Policy
+### V. Policy
 
 <dl><dd>
 
 | Policy | Detail |
 |---|---|
-| Priority queue | Host-supplied priority ([03](01-field-work.md#03-issues-and-before-after-pairing)); plans low; stamped derivatives never upload |
+| Priority queue | Host-supplied priority ([03](01-field-work.md#d-issues-and-before-after-pairing)); plans low; stamped derivatives never upload |
 | Wi-Fi only | Constraint `NetworkType.UNMETERED`, on by default; the transport also checks `NetworkCapabilities.NET_CAPABILITY_NOT_METERED` before each part |
 | Dedupe | Same `sha256` in a project → skip, reuse the existing `remoteKey` |
 | Concurrency | 3 jobs (`Semaphore(3)`), OkHttp `Dispatcher.maxRequestsPerHost = 4` |
-| Local files | Never auto-deleted; cleanup is user-initiated and `SYNCED`-only ([09](05-platform.md#09-diagnostics-and-observability)) |
+| Local files | Never auto-deleted; cleanup is user-initiated and `SYNCED`-only ([09](05-platform.md#c-diagnostics-and-observability)) |
 | Logging | `{jobId, part n/N, bytes, elapsedMs, attempt, status, reason}`; never presigned URLs |
 
 ```kotlin
@@ -229,7 +229,7 @@ object UploadConstants {
 
 </dd></dl>
 
-## 08. Auth and sync
+## C. Auth and sync
 
 <dl><dd>
 
@@ -247,9 +247,9 @@ object UploadConstants {
 | Account deletion | |
 
 - **Cross-platform accounts:** the same Firebase project as iOS, so an Apple-ID user signs in on Android with Apple and sees the same data.
-- **Remote media:** a pulled `Capture` carries its object key → `POST /media/urls` → shown with Coil (size-bound, disk-cached, cache key = object key). Local originals always read from disk ([A05](00-overview.md#a05--coil-for-remote-images)).
+- **Remote media:** a pulled `Capture` carries its object key → `POST /media/urls` → shown with Coil (size-bound, disk-cached, cache key = object key). Local originals always read from disk ([A05](00-overview.md#v-a05--coil-for-remote-images)).
 
-### 08.1 Offline-first and auth
+### I. Offline-first and auth
 
 <dl><dd>
 
@@ -259,7 +259,7 @@ object UploadConstants {
 
 </dd></dl>
 
-### 08.2 Protocol
+### II. Protocol
 
 <dl><dd>
 
@@ -269,14 +269,14 @@ POST /sync/push  { mutations: [{ table, id, op, clientUpdatedAt, fields }] }
                                                 → { results: [{ id, status: applied|superseded|rejected, serverRow? }], serverRev }
 ```
 
-- Server-assigned `rev` per user, gap-free and commit-ordered ([03-backend §6](03-backend.md#6-sync)).
+- Server-assigned `rev` per user, gap-free and commit-ordered ([03-backend §6](03-backend.md#f-sync)).
 - Conflicts: `captures`, `issue_captures` insert-only; everything else LWW on `clientUpdatedAt`, tie-broken by `id`; `checklist_results` per `(run, item)`; **`sessions.state` monotonic**.
 - Deletes are soft (`deleted_at` + new `rev`); tombstones purge after 90 days; an old cursor gets `{ resyncRequired: true }`.
 - The outbox is ordered by dependency (`projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*`), then by `clientUpdatedAt`.
 
 </dd></dl>
 
-### 08.3 Client engine
+### III. Client engine
 
 <dl><dd>
 
@@ -339,11 +339,11 @@ object SyncConstants {
 
 </dd></dl>
 
-## 10. Realtime progress channel
+## D. Realtime progress channel
 
 <dl><dd>
 
-- Module: `:platformkit` `realtime/` ([A04](00-overview.md#a04--websocket-realtime-channel))
+- Module: `:platformkit` `realtime/` ([A04](00-overview.md#iv-a04--websocket-realtime-channel))
 
 **Goal:** learn what the server knows first (assembly done, hash checked, mismatch) without polling.
 

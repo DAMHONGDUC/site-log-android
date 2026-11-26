@@ -13,20 +13,20 @@
 
 | Section | Topic |
 |---|---|
-| [Dev setup](#dev-setup) | Android Studio, Gradle, format on save, Live Edit, previews |
-| [09](#09-diagnostics-and-observability) | Diagnostics — upload status, integrity and cleanup, bundle, logging |
-| [Testing](#testing-strategy) | Test layers, rules, coverage |
-| [17](#17-cicd-and-play-internal-testing) | CI/CD and Play internal testing |
-| [18](#18-push-notifications-and-deep-links) | Push notifications and deep links |
-| [19](#19-performance-profiling) | Profiling with Android Studio, Perfetto, Macrobenchmark |
+| [Dev setup](#b-dev-setup) | Android Studio, Gradle, format on save, Live Edit, previews |
+| [09](#c-diagnostics-and-observability) | Diagnostics — upload status, integrity and cleanup, bundle, logging |
+| [Testing](#d-testing-strategy) | Test layers, rules, coverage |
+| [17](#e-cicd-and-play-internal-testing) | CI/CD and Play internal testing |
+| [18](#f-push-notifications-and-deep-links) | Push notifications and deep links |
+| [19](#g-performance-profiling) | Profiling with Android Studio, Perfetto, Macrobenchmark |
 
-- [Beginner terms](#beginner-terms)
+- [Beginner terms](#a-beginner-terms)
 
 ---
 
 </dd></dl>
 
-## Beginner terms
+## A. Beginner terms
 
 <dl><dd>
 
@@ -39,18 +39,18 @@
 
 </dd></dl>
 
-## Dev setup
+## B. Dev setup
 
 <dl><dd>
 
-1. [First-time setup](#1-first-time-setup)
-2. [Gradle and the version catalog](#2-gradle-and-the-version-catalog)
-3. [detekt, ktlint, Lint](#3-detekt-ktlint-lint)
-4. [Format on save](#4-format-on-save)
-5. [Live Edit and previews](#5-live-edit-and-previews)
-6. [Live templates](#6-live-templates)
-7. [Emulators and devices](#7-emulators-and-devices)
-8. [Troubleshooting](#8-troubleshooting)
+1. [First-time setup](#i-first-time-setup)
+2. [Gradle and the version catalog](#ii-gradle-and-the-version-catalog)
+3. [detekt, ktlint, Lint](#iii-detekt-ktlint-lint)
+4. [Format on save](#iv-format-on-save)
+5. [Live Edit and previews](#v-live-edit-and-previews)
+6. [Live templates](#vi-live-templates)
+7. [Emulators and devices](#vii-emulators-and-devices)
+8. [Troubleshooting](#viii-troubleshooting)
 
 ```mermaid
 flowchart LR
@@ -60,7 +60,7 @@ flowchart LR
     M --> CLI["./gradlew (CI)"]
 ```
 
-### 1. First-time setup
+### I. First-time setup
 
 <dl><dd>
 
@@ -77,11 +77,11 @@ flowchart LR
 
 </dd></dl>
 
-### 2. Gradle and the version catalog
+### II. Gradle and the version catalog
 
 <dl><dd>
 
-- Why: [A08](00-overview.md#a08--gradle-owns-the-build).
+- Why: [A08](00-overview.md#viii-a08--gradle-owns-the-build).
 
 | When | Action |
 |---|---|
@@ -103,7 +103,7 @@ flowchart LR
 
 </dd></dl>
 
-### 3. detekt, ktlint, Lint
+### III. detekt, ktlint, Lint
 
 <dl><dd>
 
@@ -124,7 +124,7 @@ flowchart LR
 
 </dd></dl>
 
-### 4. Format on save
+### IV. Format on save
 
 <dl><dd>
 
@@ -133,7 +133,7 @@ flowchart LR
 
 </dd></dl>
 
-### 5. Live Edit and previews
+### V. Live Edit and previews
 
 <dl><dd>
 
@@ -143,7 +143,7 @@ flowchart LR
 
 </dd></dl>
 
-### 6. Live templates
+### VI. Live templates
 
 <dl><dd>
 
@@ -158,7 +158,7 @@ flowchart LR
 
 </dd></dl>
 
-### 7. Emulators and devices
+### VII. Emulators and devices
 
 <dl><dd>
 
@@ -173,7 +173,7 @@ flowchart LR
 
 </dd></dl>
 
-### 8. Troubleshooting
+### VIII. Troubleshooting
 
 <dl><dd>
 
@@ -192,7 +192,7 @@ flowchart LR
 
 </dd></dl>
 
-## 09. Diagnostics and observability
+## C. Diagnostics and observability
 
 <dl><dd>
 
@@ -200,7 +200,7 @@ flowchart LR
 
 **Goal:** users answer "where are my photos?" themselves; one exported file is enough for a developer; cleanup can never delete anything not yet uploaded.
 
-### 09.1 Upload status screen
+### I. Upload status screen
 
 <dl><dd>
 
@@ -217,7 +217,7 @@ Session 05 Sep — Ánh Dương Tower
 
 </dd></dl>
 
-### 09.2 Integrity checks and cleanup
+### II. Integrity checks and cleanup
 
 <dl><dd>
 
@@ -240,7 +240,7 @@ Session 05 Sep — Ánh Dương Tower
 
 </dd></dl>
 
-### 09.3 Diagnostic bundle and status flags
+### III. Diagnostic bundle and status flags
 
 <dl><dd>
 
@@ -260,13 +260,13 @@ Session 05 Sep — Ánh Dương Tower
 
 </dd></dl>
 
-### 09.4 App-wide logging
+### IV. App-wide logging
 
 <dl><dd>
 
 - `AppLogger` in `:core`: tag `SiteLog/<category>` (`capture`, `upload`, `report`, `plans`, `devicelink`, `sync`, `security`, `access`); writes to `android.util.Log` and a rotating `logs.ndjson` (24 h) for the bundle.
 - Every action logs with data, successes included; every `catch` logs the throwable; no `println` (CI greps for it).
-- Crashlytics initializes first; non-fatals via `FirebaseCrashlytics.getInstance().recordException(e)` with the same structured data ([A07](00-overview.md#a07--firebase-crashlytics)).
+- Crashlytics initializes first; non-fatals via `FirebaseCrashlytics.getInstance().recordException(e)` with the same structured data ([A07](00-overview.md#vii-a07--firebase-crashlytics)).
 
 ```kotlin
 object DiagnosticsConstants {
@@ -298,11 +298,11 @@ object DiagnosticsConstants {
 
 </dd></dl>
 
-## Testing strategy
+## D. Testing strategy
 
 <dl><dd>
 
-- Libraries and why: [A06](00-overview.md#a06--test-libraries).
+- Libraries and why: [A06](00-overview.md#vi-a06--test-libraries).
 
 | Layer | Source set | Tool | What |
 |---|---|---|---|
@@ -337,11 +337,11 @@ object DiagnosticsConstants {
 
 </dd></dl>
 
-## 17. CI/CD and Play internal testing
+## E. CI/CD and Play internal testing
 
 <dl><dd>
 
-### Workflow
+### I. Workflow
 
 <dl><dd>
 
@@ -357,7 +357,7 @@ object DiagnosticsConstants {
 
 </dd></dl>
 
-### Release lane
+### II. Release lane
 
 <dl><dd>
 
@@ -375,7 +375,7 @@ object DiagnosticsConstants {
 
 </dd></dl>
 
-## 18. Push notifications and deep links
+## F. Push notifications and deep links
 
 <dl><dd>
 
@@ -388,8 +388,8 @@ object DiagnosticsConstants {
 - FCM sends a **data** message with `deepLink`; `SiteLogMessagingService.onMessageReceived` drops it if `account` is not the signed-in user, otherwise posts a notification whose `PendingIntent` opens `MainActivity` with the URI.
 - Permission `POST_NOTIFICATIONS` (API 33+) is requested on first launch, right after sign-in or Continue offline: the N1 screen explains why, then the system dialog (N2). After two denials Android stops asking; You → Notifications (N4) then shows "Off" and opens the app's system settings.
 - Token: `FirebaseMessaging.getInstance().token`, re-sent in `onNewToken`, logged truncated.
-- Routing: `Intent.data` (from `onCreate` and `onNewIntent`) → parser → `DeepLinkRouter` (holds a pending link in a `StateFlow`) → tab + `<Feature>Route` pushed on that tab's `NavigationCoordinator` ([A19](00-overview.md#a19--feature-routes-and-a-coordinator-per-back-stack)). The router holds the destination until the root consumes it (after unlock), and a deleted target lands on a safe screen.
-- Manifest: `MainActivity` `launchMode="singleTop"` with an `<intent-filter>` for `VIEW` + `BROWSABLE` + `scheme="sitelog"`; `FirebaseMessagingService` declared `exported="false"`; one notification channel per push kind (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §10](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#10-devices)).
+- Routing: `Intent.data` (from `onCreate` and `onNewIntent`) → parser → `DeepLinkRouter` (holds a pending link in a `StateFlow`) → tab + `<Feature>Route` pushed on that tab's `NavigationCoordinator` ([A19](00-overview.md#xix-a19--feature-routes-and-a-coordinator-per-back-stack)). The router holds the destination until the root consumes it (after unlock), and a deleted target lands on a safe screen.
+- Manifest: `MainActivity` `launchMode="singleTop"` with an `<intent-filter>` for `VIEW` + `BROWSABLE` + `scheme="sitelog"`; `FirebaseMessagingService` declared `exported="false"`; one notification channel per push kind (`uploadsVerified`, `issueAssigned`, `issueRechecked`, `dueSoon`, `access`; [site-log-be 01-api §10](https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#j-devices)).
 - You → Notifications (N4) has one switch per kind; the chosen list is sent as `kinds` with `POST /devices`, so each device keeps its own choices. F16 ships only `uploadsVerified` (one switch); the other kinds and `kinds` arrive with F19.
 
 **Risks**
@@ -415,7 +415,7 @@ object DiagnosticsConstants {
 
 </dd></dl>
 
-## 19. Performance profiling
+## G. Performance profiling
 
 <dl><dd>
 
