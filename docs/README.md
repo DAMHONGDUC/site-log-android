@@ -4,9 +4,9 @@ Every Android doc lives in [site-log-docs](https://github.com/DAMHONGDUC/site-lo
 
 | Topic | Where |
 |---|---|
-| Specs | [plans/android](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/plans/android) |
-| Design pages | [plans/design](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/plans/design) |
-| Roadmap | [status/android-roadmap.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/status/android-roadmap.md) |
-| Feature guides | [guides/android/feature-guide](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/guides/android/feature-guide) |
-| Compose rules | [rules/compose-rules.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/rules/compose-rules.md) |
-| API contract and sync fixtures | [api](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/api) |
+| Specs | [android/plans](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/android/plans) |
+| Design pages | [design](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/design) |
+| Roadmap | [android/status/android-roadmap.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/status/android-roadmap.md) |
+| Feature guides | [android/guides/feature-guide](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/android/guides/feature-guide) |
+| Compose rules | [android/rules/compose-rules.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/rules/compose-rules.md) |
+| API contract and sync fixtures | [backend/api](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/backend/api) |

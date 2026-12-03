@@ -28,16 +28,16 @@
 
 | Doc | Contents |
 |---|---|
-| [ROADMAP.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/status/android-roadmap.md) | Sprints S0–S9, features F00–F18, tasks with hours and ticks |
-| [feature-guide/](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/android/feature-guide/README.md) | One folder per sprint, one guide per feature: contract → domain → fake data → view models → local → backend → sync → tests |
-| [00-overview.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/00-overview.md) | Product, stack, data model, architecture, conventions, decisions A01–A22 |
-| [01-field-work.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/01-field-work.md) | 01 Projects · 02 Capture · 03 Issues · 06 DeviceLink · 11 Plans · 12 Annotation · 13 Checklists |
-| [02-upload-sync.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/02-upload-sync.md) | 04 Upload engine · 08 Auth and sync · 10 Realtime |
-| [03-backend.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/03-backend.md) | 14 Backend API: what the Android app calls and how |
-| [04-reporting-security.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/04-reporting-security.md) | 05 PDF and CSV export · 07 Security and audit log |
-| [05-platform.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/05-platform.md) | Dev setup · 09 Diagnostics · Testing · 17 CI/CD · 18 Push and deep links · 19 Profiling |
-| [06-navigation.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/06-navigation.md) | Navigation map: root states, tabs, every route, sheets and dialogs, deep links |
-| [compose-rules.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/rules/compose-rules.md) | Compose rules: small composables, state, design tokens, strings |
+| [ROADMAP.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/status/android-roadmap.md) | Sprints S0–S9, features F00–F18, tasks with hours and ticks |
+| [feature-guide/](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/guides/feature-guide/README.md) | One folder per sprint, one guide per feature: contract → domain → fake data → view models → local → backend → sync → tests |
+| [00-overview.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/00-overview.md) | Product, stack, data model, architecture, conventions, decisions A01–A22 |
+| [01-field-work.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/01-field-work.md) | 01 Projects · 02 Capture · 03 Issues · 06 DeviceLink · 11 Plans · 12 Annotation · 13 Checklists |
+| [02-upload-sync.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/02-upload-sync.md) | 04 Upload engine · 08 Auth and sync · 10 Realtime |
+| [03-backend.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/03-backend.md) | 14 Backend API: what the Android app calls and how |
+| [04-reporting-security.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/04-reporting-security.md) | 05 PDF and CSV export · 07 Security and audit log |
+| [05-platform.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/05-platform.md) | Dev setup · 09 Diagnostics · Testing · 17 CI/CD · 18 Push and deep links · 19 Profiling |
+| [06-navigation.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/06-navigation.md) | Navigation map: root states, tabs, every route, sheets and dialogs, deep links |
+| [compose-rules.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/rules/compose-rules.md) | Compose rules: small composables, state, design tokens, strings |
 | Design | Shared with iOS: HTML pages and Figma links in [§F Design](#f-design) |
 
 - Docs rule: content sits indented under its title. After editing any `.md`, run `python3 tools/docs/indent-md.py`.
@@ -55,7 +55,7 @@
 | 3 | Create an emulator: **Device Manager → Pixel 9, API 36** (keep a real phone for camera and Bluetooth) |
 | 4 | Run the `app` configuration (⌃R / Shift+F10); tests: `./gradlew testDebugUnitTest` |
 | 5 | `./gradlew spotlessApply detekt lint` before every commit; CI runs the same |
-| 6 | Full tooling (format on save, Live Edit, previews): [05-platform § Dev setup](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/05-platform.md#b-dev-setup) |
+| 6 | Full tooling (format on save, Live Edit, previews): [05-platform § Dev setup](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/05-platform.md#b-dev-setup) |
 
 </dd></dl>
 
@@ -64,7 +64,7 @@
 <dl><dd>
 
 - Clean Architecture + MVVM; layers are Gradle modules; the `app` module holds the composition root and Presentation.
-- Target layout: today only the Android Studio template `app/` exists; modules arrive with S0 ([F00](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/guides/android/feature-guide/S0-foundation-access/F00-foundation.md)).
+- Target layout: today only the Android Studio template `app/` exists; modules arrive with S0 ([F00](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/guides/feature-guide/S0-foundation-access/F00-foundation.md)).
 
 ```text
 site-log-android/
@@ -138,7 +138,7 @@ site-log-android/
 | Shared with iOS | Android only |
 |---|---|
 | Product, data model, feature numbers, sprint order | Gradle modules, Hilt, Room, WorkManager |
-| Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §J](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/android/03-backend.md#j-push-registration)) | `platform: "android"` gets a data-only FCM message |
+| Backend API, sync protocol, upload protocol, WebSocket messages, FCM push (`POST /devices`, [03-backend §J](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/plans/03-backend.md#j-push-registration)) | `platform: "android"` gets a data-only FCM message |
 | Firebase project (`sitelog-dev`, `sitelog-prod`) | An Android app in each Firebase project, SHA-1/SHA-256 fingerprints |
 | Design plan, mockups, Figma | Material 3 components, 48 dp touch targets |
 | Backend guides in site-log-be | Emulator reaches the Mac at `localhost` after `adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9000 tcp:9000` |
@@ -149,15 +149,15 @@ site-log-android/
 
 <dl><dd>
 
-- Shared with iOS: the HTML pages and the design plan live in [site-log-docs](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/plans/design); Figma: [Site Log iOS Design](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design).
+- Shared with iOS: the HTML pages and the design plan live in [site-log-docs](https://github.com/DAMHONGDUC/site-log-docs/tree/main/docs/design); Figma: [Site Log iOS Design](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design).
 - Open the HTML pages through a local server from a clone of site-log-docs (`python3 -m http.server 8765 --directory docs/plans/design`); GitHub shows only their source.
 
 | Page | HTML (site-log-docs) | Figma |
 |---|---|---|
-| 01 Foundations: app icon (adaptive layers), text styles (Inter / JetBrains Mono), colours, spacing | [1-foundations.html](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/design/html/1-foundations.html) | [01 Foundations](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design?node-id=0-1) |
-| 03 Android: 79 screens in Material 3 + 3 dark | [3-android.html](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/design/html/3-android.html) | [03 Android](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design?node-id=54-3) |
-| 05 System design: 28 components, Android beside iOS | [5-system-design.html](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/design/html/5-system-design.html) | Not imported yet |
+| 01 Foundations: app icon (adaptive layers), text styles (Inter / JetBrains Mono), colours, spacing | [1-foundations.html](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/design/foundation/1-foundations.html) | [01 Foundations](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design?node-id=0-1) |
+| 03 Android: 79 screens in Material 3 + 3 dark | [3-android.html](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/design/android/3-android.html) | [03 Android](https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design?node-id=54-3) |
+| 05 System design: 28 components, Android beside iOS | [5-system-design.html](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/design/system-design/5-system-design.html) | Not imported yet |
 
-- Plan and screen inventory: [00-design-plan.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/design/00-design-plan.md); Figma sync status: [figma-sync](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/plans/design/figma-sync/README.md); Material 3 mapping: [compose-rules §E](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/rules/compose-rules.md#e-design-system).
+- Plan and screen inventory: [00-design-plan.md](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/design/00-design-plan.md); Figma sync status: [figma-sync](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/design/figma-sync/README.md); Material 3 mapping: [compose-rules §E](https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/android/rules/compose-rules.md#e-design-system).
 
 </dd></dl>
